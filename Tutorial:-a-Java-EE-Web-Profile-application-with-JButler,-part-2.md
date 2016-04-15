@@ -196,7 +196,7 @@ Here are the steps to copy [JButler](https://github.com/dwws-ufes/jbutler)'s bas
 
 Everything should be error-free at this point and if you open _Java Resources > Libraries > Maven Dependencies_ you should see some JARs: `primefaces-5.3.jar`, `bootstrap-1.0.10.jar` and `jbutler-wp-1.2.jar` (versions may vary if these components are updated after this tutorial was written).
 
-If you want, you can delete the _choose_remote_name/master_ branch by right-clicking on it under _Marvin > Branches > Remote Tracking_ at the _Git Repositories_ view and selecting _Delete Branch_.
+If you want, you can delete the _choose_remote_name/master_ branch by right-clicking on it under _Marvin > Branches > Remote Tracking_ at the _Git Repositories_ view and selecting _Delete Branch_. Also, it makes sense to delete or to edit the _README.md_ file, which was fetched from the base project and may cause confusion if you send this new project to a GitHub repository...
 
 There's one down side of copying [JButler](https://github.com/dwws-ufes/jbutler)'s base project this way: if we deploy it, WildFly will think that the web application is called _jbutler-base-project_ instead of _Marvin_. This is because _Marvin_ inherits from the base project is its Web context root name. Right-click the _Marvin_ project and select _Properties_. Then, at the _Web Project Settings_ section, change the _Context root_ field contents from `jbutler-base-project` to `Marvin` and click _OK_.
 
