@@ -1,4 +1,4 @@
-In this step we explain the architecture of [Marvin](https://github.com/dwws-ufes/Marvin), which we suggest for most Web-based Information Systems (WIS) and on which [JButler](https://github.com/dwws-ufes/jbutler) is based.
+In this step we explain the architecture of [JButler](https://github.com/dwws-ufes/jbutler)'s base project (i.e., [Marvin](https://github.com/dwws-ufes/Marvin)), which we suggest for most Web-based Information Systems (WIS) and on which [JButler](https://github.com/dwws-ufes/jbutler) is based.
 
 This step of the tutorial is optional and recommended only if you wish to understand what has already been done in the [Marvin](https://github.com/dwws-ufes/Marvin)-based base project you copied in the previous step. If you don't need to (or don't care), you can skip to the [[next step|Tutorial: a Java EE Web Profile application with JButler, part 4]] and implement the CRUD using [JButler](https://github.com/dwws-ufes/jbutler).
 
@@ -76,12 +76,12 @@ If you open _WebContent/index.xhtml_ you'll see how the decorator is applied. A 
 
 You'll notice that the _resources_ folder has a single subfolder called _default_. This subfolder represents the default decorator. One can create other decorators for the same WIS and even change them at the request of the user or using some other logic. Inside the _resources/default_ folder you'll find:
 
-* `images`: images of the default template; 
-* `stylesheets`: CSS style sheets of the default template;
-* `decorator.xhtml`: the decorator itself;
-* `form*.xhtml`: form and form field decorations, mini-templates done in Facelets to reuse code that is useful in HTML forms (e.g., validation).
+* _images_: images of the default template; 
+* _stylesheets_: CSS style sheets of the default template;
+* _decorator.xhtml_: the decorator itself;
+* _form*.xhtml_: form and form field decorations, mini-templates done in Facelets to reuse code that is useful in HTML forms (e.g., validation).
 
-You can see an excample of use of the latter in the _Install System_ feature we used in the previous step of the tutorial. If you open the file _WebContent/core/installSystem/index.xhtml_, you'll see the following code starting at line 25:
+You can see an example of use of the latter in the _Install System_ feature we used in the previous step of the tutorial. If you open the file _WebContent/core/installSystem/index.xhtml_, you'll see the following code starting at line 25:
 
 ```xml
 <!-- The form to be filled with information on the administrator. -->
@@ -120,7 +120,7 @@ A final remark, since we mentioned the _WebContent/core/installSystem/_ folder, 
 
 ### Internationalization (i18n)
 
-[Marvin](https://github.com/dwws-ufes/Marvin) is prepared for internationalization (i18n), meaning that all strings are externalized and could be translated to other languages in order to give users the possibility of viewing the WIS in their own language.
+[Marvin](https://github.com/dwws-ufes/Marvin) is prepared for internationalization (i18n), meaning that all strings are externalized and could be translated to other languages in order to give users the possibility of switching.
 
 Two files are provided in the _Java Resources/src/_ folder under package `br.ufes.inf.nemo.marvin`: _faces.properties_ and _messages.properties_. The former contains messages displayed by JSF in various ocasions such as, e.g., conversion and validation. This file is useful in case you want to customize some of these standard messages or if you want to translate them as part of your application's i18n effort.
 
@@ -165,14 +165,35 @@ Under `<application />`, the `<message-bundle />` tag specifies the fully qualif
 
 [Marvin](https://github.com/dwws-ufes/Marvin)'s _Core_ subsystem has classes in this tier, divided in two packages: `application` and `domain`.
 
-The domain package contains the entities that are registered during the _Install System_ and _Log in_ use cases: the `Academic` which is the administrator of the website and the `MarvinConfiguration` object that holds the institution acronym (the only thing configured so far). Each domain class is properly annotated for Object/Relational Mapping with JPA and has their respective [JPA static metamodels](https://docs.oracle.com/javaee/7/tutorial/persistence-criteria002.htm#GJIUP) so we can use the Criteria API.
+The domain package contains the entities that are registered during the _Install System_ and _Log in_ use cases: the `Academic` which is the administrator of the website and the `MarvinConfiguration` object that holds the institution acronym (the only thing configured so far). Each domain class is properly annotated for Object/Relational Mapping with JPA and has their respective [JPA static metamodels](https://docs.oracle.com/javaee/7/tutorial/persistence-criteria002.htm#GJIUP) (in a different source folder called _src-metamodel_ and generated automatically by Eclipse) so we can use the Criteria API.
 
 Domain classes already benefit from [JButler](https://github.com/dwws-ufes/jbutler)'s code by extending the `PersistentObjectSupport` [mapped superclass](http://docs.oracle.com/javaee/7/api/javax/persistence/MappedSuperclass.html). We will discuss [JButler](https://github.com/dwws-ufes/jbutler)'s features, however, in the next step of the tutorial.
 
-The application package has a `CoreInformation` bean that holds package-wide information (provides the name of the current decorator, checks if the system is installed, etc.) and one pair of stateless session EJB interface/implementation for each use case: `InstallSystemService` and `SessionInformation` (the latter is for the _Log In_ use case). The `Bean` prefix is used in the implementation classes. In these classes you can see that CDI was used to inject DAOs from the data access tier where they are needed.
+The application package has a `CoreInformation` bean that holds package-wide information (provides the name of the current decorator, checks if the system is installed, etc.) and, following the [program to an interface, not an implementation](http://www.artima.com/lejava/articles/designprinciples.html) principle, one pair of stateless session EJB interface/implementation for each use case: `InstallSystemService` and `SessionInformation` (the latter is for the _Log In_ use case). The `Bean` prefix is used in the implementation classes. In these classes you can see that CDI was used to inject DAOs from the data access tier where they are needed.
 
 
 ## The data access tier
+
+The base project comes with the JPA facet and _persistence.xml_ configured. Open _JPA Content/persistence.xml_ and switch to the _Source_ tab of the editor to see the following contents:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="2.1" xmlns="http://xmlns.jcp.org/xml/ns/persistence" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/persistence http://xmlns.jcp.org/xml/ns/persistence/persistence_2_1.xsd">
+	<persistence-unit name="Marvin">
+		<provider>org.hibernate.ejb.HibernatePersistence</provider>
+		<jta-data-source>java:jboss/datasources/Marvin</jta-data-source>
+		<class>br.ufes.inf.nemo.jbutler.ejb.persistence.PersistentObjectSupport</class>
+		<exclude-unlisted-classes>false</exclude-unlisted-classes>
+		<properties>
+			<property name="hibernate.hbm2ddl.auto" value="update" />
+		</properties>
+	</persistence-unit>
+</persistence>
+```
+
+Deploying on [WildFly](http://wildfly.org), we will use [Hibernate](http://hibernate.org) as JPA implementation, since it already comes with the application server. We provide the name of the JTA data source we configured in [[the previous step|Tutorial: a Java EE Web Profile application with JButler, part 2]] and, at the end, we configure Hibernate to create database tables automatically when needed.
+
+The `<class>` and `<exclude-unlisted-classes>` are also in the file because of an [Eclipse bug](http://stackoverflow.com/questions/12045710/jpa-mappedsuperclass-in-separate-jar-in-eclipse) that fails to recognize persistence mappings inherited from mapped superclasses that are located in JARs listed as dependencies of the project. By adding the mapped superclass to the list of persistent classes (in case of [JButler](https://github.com/dwws-ufes/jbutler), it's `PersistentObjectSupport`), Eclipse stops behaving strangely. Since we add a persistent class to the configuration, we also tell JPA not to consider only this class, but search for other JPA entities in the code.
 
 [Marvin](https://github.com/dwws-ufes/Marvin)'s data access tier for the _Core_ subsystem is basically the `persistence` package, which contains a pair of stateless session EJB interface/implementation for each domain class that needs a DAO (in our case, both `Academic` and `MarvinConfiguration`). The `JPA` infix (between the name of the domain class and the `DAO` suffix) indicates the implementation.
 
@@ -181,7 +202,7 @@ The application package has a `CoreInformation` bean that holds package-wide inf
 
 ## The `people` package
 
-The base project comes with [Marvin](https://github.com/dwws-ufes/Marvin)'s `br.ufes.inf.nemo.marvin.people` package, which contains some useful domain classes (mapped superclasses) useful for representing people (and their phone numbers), plus their respective static metamodels and DAOs. They were given their own package because subsystems other than _Core_ might have use for them.
+The base project comes with [Marvin](https://github.com/dwws-ufes/Marvin)'s `br.ufes.inf.nemo.marvin.people` package, which contains some useful domain classes (mapped superclasses) useful for representing people (and their phone numbers), plus their respective static metamodels (in the same way as [Marvin](https://github.com/dwws-ufes/Marvin)'s _Core_ subsystem) and DAOs. They were given their own package because subsystems other than _Core_ might have use for them.
 
 
 ## Maven's _pom.xml_ 
