@@ -9,7 +9,7 @@ This step of the tutorial is optional and recommended only if you wish to unders
 
 ![Proposed architecture for Web-based Information Systems that use Java EE.](https://raw.github.com/wiki/dwws-ufes/jbutler/images/tutorial-webapp-architecture.png)
 
-At the **Presentation Tier**, the **View** is composed of Web pages and related resources (scripts, stylesheets, images, etc.). Facelets applies a template to our pages, whereas [Primefaces](http://www.primefaces.org), a JSF component library that offers a [large set of components](http://www.primefaces.org/showcase/index.xhtml) is used to assemble web forms and such.
+At the **Presentation Tier**, the **View** is composed of Web pages and related resources (scripts, stylesheets, images, etc.). Facelets applies a template to our pages, whereas [Primefaces](http://www.primefaces.org), a JSF component library that offers a [large set of components](http://www.primefaces.org/showcase/index.xhtml), is used to assemble web forms and such.
 
 The **Control** package contains JSF Managed Beans, which are classes responsible for establishing the communication between "the Java world" and "the Web world": JSF Web pages at the **View** refer to attributes and methods of JSF Beans at the **Control** using an Expression Language (EL), allowing users to send and obtain data from the WIS using a Web-based user interface.
 
@@ -54,7 +54,7 @@ If you take this opportunity to explore [Marvin](https://github.com/dwws-ufes/Ma
 
 * `com.sun.faces.allowTextChildren = true`: this configuration allows children of `<h:inputText />` and `<h:outputText />` to be rendered in JSF 2.0. It's [required by PrimeFaces 2.x](http://stackoverflow.com/a/3298723/361343). Checking if this is still required is [on our TO-DO list](https://github.com/dwws-ufes/jbutler-base-project/issues/2);
 
-* `primefaces.THEME = bootstrap`: this selects one of [PrimeFaces' community themes](http://www.primefaces.org/themes), namely the _bootstrap_ theme, which was also defined as a dependency in our `pom.xml` file (so if you want to switch teams, remember to change also the Maven dependency);
+* `primefaces.THEME = bootstrap`: this selects one of [PrimeFaces' community themes](http://www.primefaces.org/themes), namely the _bootstrap_ theme, which was also defined as a dependency in our `pom.xml` file (so if you want to switch themes, remember to change also the Maven dependency);
 
 * `<session-timeout>30</session-timeout>`: this sets the timeout for HTTP sessions for 30 minutes;
 
@@ -81,40 +81,46 @@ You'll notice that the _resources_ folder has a single subfolder called _default
 * _decorator.xhtml_: the decorator itself;
 * _form*.xhtml_: form and form field decorations, mini-templates done in Facelets to reuse code that is useful in HTML forms (e.g., validation).
 
-You can see an example of use of the latter in the _Install System_ feature we used in the previous step of the tutorial. If you open the file _WebContent/core/installSystem/index.xhtml_, you'll see the following code starting at line 25:
+You can see an example of use of the latter in the _Install System_ feature we used in the previous step of the tutorial. If you open the file _WebContent/core/installSystem/index.xhtml_, you'll see the following code starting at line 26:
 
 ```xml
 <!-- The form to be filled with information on the administrator. -->
 <ui:decorate template="/resources/#{coreInfo.decorator}/form.xhtml">
-    <ui:param name="formName" value="form" />
+    <ui:param name="formName" value="form" /> 
+    <ui:param name="formLabel" value="#{msgsCore['installSystem.form.admin']}" />
+    <p:focus />
 
     <ui:decorate template="/resources/#{coreInfo.decorator}/formfield.xhtml">
         <ui:param name="fieldName" value="name" />
-        <ui:define name="label"><h:outputText value="#{msgsCore['installSystem.field.admin.name']}" /></ui:define>
-        <p:inputText id="name" value="#{installSystemController.admin.name}" size="30" required="true">
+        <ui:param name="label" value="#{msgsCore['installSystem.field.admin.name']}" />
+        <p:inputText id="name" value="#{installSystemController.admin.name}" required="true" pt:placeholder="#{msgsCore['installSystem.field.admin.name.placeholder']}">
             <f:ajax event="blur" render="nameField shortNameField" listener="#{installSystemController.suggestShortName}" />
         </p:inputText>
     </ui:decorate>
 ```
 
-The `<ui:decorate />` tags specify which mini-template is to be applied. There's one for the entire form and one for each field (we show above only the first field, called `name`). For each `<ui:decorate />`, you can specify parameters (`<ui:param />`) and sections (`<ui:define />`), the latter working just like the main decorator. Anything inside the `<ui:decorate />` tag that is not a parameter nor a section is the main section to be inserted.
+The `<ui:decorate />` tags specify which mini-template is to be applied. There's one for the entire form and one for each field (we show above only the first field, called `name`). For each `<ui:decorate />`, you can specify parameters (`<ui:param />`) and sections (`<ui:define />`, not currently used), the latter working just like the main decorator. Anything inside the `<ui:decorate />` tag that is not a parameter nor a section is the main section to be inserted.
 
 The mini-template has the generic code that is used in every form/field, whereas in the page you only have to specify that which is specific for that form/field. For instance, this is the main contents of the _form.xhtml_ mini-template:
 
 ```xml
-<f:validateBean>
-    <h:form id="#{formName}">
-        <p:focus />
-        <div class="ui-fluid">
-            <p:panelGrid columns="2" cellpadding="5" layout="grid" columnClasses="ui-grid-col-4,ui-grid-col-8">
+<div class="box box-solid box-info">
+    <div class="box-header with-border">
+        <h3 class="box-title">
+            <h:outputText value="#{formLabel}" />
+        </h3>
+    </div>
+    <div class="box-body">
+        <f:validateBean>
+            <h:form id="#{formName}" pt:class="form-horizontal">
                 <ui:insert />
-            </p:panelGrid>
-        </div>
-    </h:form>
-</f:validateBean>
+            </h:form>
+        </f:validateBean>
+    </div>
+</div>
 ```
 
-This means that every form will be validated (`<f:validateBean />`), will have the first field focused automatically (`<p:focus />`), will use PrimeFaces' responsive design (CSS class `ui-fluid` plus the `<p:panelGrid />`). No need to repeat this code in every form. The `<ui:insert />` tag without attributes indicates where to insert the main section when applying the mini-template. Something similar (but a bit more complicated) takes place in _formfield.xhtml_, but enough about this...
+This means that every form will be validated (`<f:validateBean />`) and will use a layout inspired by the [bootstrap](http://getbootstrap.com) front-end framework. No need to repeat this code in every form. The `<ui:insert />` tag without attributes indicates where to insert the main section when applying the mini-template. Something similar takes place in _formfield.xhtml_, but enough about this...
 
 A final remark, since we mentioned the _WebContent/core/installSystem/_ folder, across the system, features are divided in subsystems and use cases. Inside _WebContent/core/installSystem/_, then, lie the web pages that belong to the _Install System_ use case from the _Core_ subsystem.
 

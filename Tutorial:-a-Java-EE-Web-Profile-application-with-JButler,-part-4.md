@@ -173,7 +173,15 @@ We can now finally provide the `view`.
 
 ### The `view` part of the CRUD
 
-X
+
+
+Right-click WebContent/core > New > Folder / manageAcademics
+Copy crud-list.xhtml from WebContent/resources/default/jbutler-templates, rename to list.xhtml
+
+
+
+
+
 
 
 ---
