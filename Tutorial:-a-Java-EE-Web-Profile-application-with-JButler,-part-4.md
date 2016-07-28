@@ -148,7 +148,23 @@ Then, there are three simple steps to (almost) finish:
 
 In summary, this creates a basic CRUD service, without any validation. You can add validation later in order to, for instance, prevent the users from creating two academics with the same e-mail address. The service inherits methods from the CRUD mini-framework which implement the basic CRUD use case scenarios (the CRUD acronym plus listing). The service implementation class asks CDI to inject the DAO and uses its methods to operationalize the scenarios.
 
-TODO
+The above steps would be enough for a CRUD. However, as mentioned before, `Academic` inherits some date properties (creation date, last update date) which should be set by the system. If you don't, by the way, it won't work, because they are set as `@NotNull` using Bean Validation. We can insert this code by overriding the `validate()` method inherited from JButler's superclass (`CrudServiceBean`), as below:
+
+```java
+@Override
+protected Academic validate(Academic newEntity, Academic oldEntity) {
+	// New academics must have their creation date set.
+	Date now = new Date(System.currentTimeMillis());
+	if (oldEntity == null) newEntity.setCreationDate(now);
+	
+	// All academics have their last update date set when persisted.
+	newEntity.setLastUpdateDate(now);
+	
+	return newEntity;
+}
+```
+
+The `validate()` method is called every time an object is persisted by JButler. In case of updates, the `oldEntity` refers to the entity retrieved from the database before the changes. This parameter is `null` when persisting new objects.
 
 
 ## The presentation tier
