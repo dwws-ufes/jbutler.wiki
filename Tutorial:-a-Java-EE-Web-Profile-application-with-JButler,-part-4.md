@@ -109,7 +109,7 @@ At this tier, concerning the _Manage Academics_ CRUD, we must have the domain cl
 
 ### The `domain` part of the CRUD
 
-The `Academic` class extends the `Person` class from the `people` package described in [[the previous step of this tutorial|Tutorial: a Java EE Web Profile application with JButler, part 3]]. Bottom line, the `Academic` class has the following attributes we should consider when implementing the CRUD feature: `String name`, `Date birthDate`, `Character gender`, `String shortName` and `String email`. Some attributes will not be handled:
+The `Academic` class extends the `Person` class from the `people` package described in [[the previous step of this tutorial|Tutorial: a Java EE Web Profile application with JButler, part 3]]. Bottom line, the `Academic` class has the following attributes we should consider when implementing the CRUD feature: `String name`, `Date birthDate`, `String shortName` and `String email`. Some attributes will not be handled:
 
 * `String password`: will be left `null`, the password should be set by the academic herself, not the administrator;
 
@@ -140,13 +140,15 @@ The service interface should also be a `@Local` EJB. For the implementation, rig
 * _Superclass_: `br.ufes.inf.nemo.jbutler.ejb.application.CrudServiceBean<br.ufes.inf.nemo.marvin.core.domain.Academic>`;
 * In _Extended interfaces_, click _Add..._ and add `br.ufes.inf.nemo.marvin.core.application.ManageAcademicsService`.
 
-Then, there are three simple steps to finish:
+Then, there are three simple steps to (almost) finish:
 
 1. Mark the class as `@Stateless` (like the DAO);
 2. Add the annotated attribute `@EJB private AcademicDAO academicDAO;` (notice we refer to the DAO's interface and ask CDI to automatically inject it using the `javax.ejb.EJB` annotation); and
 3. Have the `getDAO()` method return the `academicDAO` attribute.
 
 In summary, this creates a basic CRUD service, without any validation. You can add validation later in order to, for instance, prevent the users from creating two academics with the same e-mail address. The service inherits methods from the CRUD mini-framework which implement the basic CRUD use case scenarios (the CRUD acronym plus listing). The service implementation class asks CDI to inject the DAO and uses its methods to operationalize the scenarios.
+
+TODO
 
 
 ## The presentation tier
@@ -203,22 +205,55 @@ The `${}` notation is **not** part of EL, though. It's just a way to make it eas
 * `${attribute1}` -> `name`;
 * `${attribute2}` -> `email`.
 
-This sets up the listing page to show a table with the existing academics, showing their names and e-mails. Feel free to add/remove columns to show/hide attributes depending on your case. Just copy the `<p:column />` code and change it accordingly. It also sets up the form page to show a single field, for the `name` attribute. We thus need to replicate (and adjust) it for the other attributes: `Date birthDate`, `Character gender`, `String shortName` and `String email`.
+This sets up the listing page to show a table with the existing academics, showing their names and e-mails. Feel free to add/remove columns to show/hide attributes depending on your case. Just copy the `<p:column />` code and change it accordingly. It also sets up the form page to show a single field, for the `name` attribute. We thus need to replicate (and adjust) it for the other attributes: `Date birthDate`, `String shortName` and `String email`.
+
+To make that task easier, I suggest you copy the `<ui:decorate />` tag from the JButler _crud-form.xhtml_ template that renders the `${attribute1}` field and perform the _Find/Replace..._ again, for each attribute of the `Academic` class. Things to consider after you do this:
+
+* The `<p:inputText />` tag comes with the `pt:placeholder` attribute, which uses JSF passthrough to set an HTML5 placeholder attribute (like a tooltip, but better) in the input field. It should contain an explanation of the field, so if you think the label is enough to explain what a given field means, just delete the `pt:placeholder` attribute;
+
+* That same tag in the template does not contain the `required="true"` attribute and you should add it to the required fields;
+
+* For the birth date field, we should provide a date/time converter specifying we're interested only in the date part and which format is expected (e.g., dd/MM/yyyy). Moreover, we could use a masked input `<p:inputMask />` instead for an enhanced user experience:
+
+```xml
+<ui:decorate template="/resources/#{coreInfo.decorator}/formfield.xhtml">
+	<ui:param name="fieldName" value="birthDate" />
+	<ui:param name="label" value="#{msgsCore['manageAcademics.form.birthDate']}" />
+	<p:inputMask id="birthDate" mask="#{msgs['jbutler.format.date.primefaces']}" value="#{manageAcademicsController.selectedEntity.birthDate}" disabled="#{manageAcademicsController.readOnly}">
+		<p:ajax event="blur" update="birthDateField" />
+		<f:convertDateTime type="date" pattern="#{msgs['jbutler.format.date.java']}" />
+	</p:inputMask>
+	<h:outputText value=" (#{msgs['jbutler.format.date.label']})" />
+</ui:decorate>
+```
 
 
+Finally, we need to provide the strings for the internationalized messages from our XHTML pages. Note that the pages refer to two message bundles in the various expression language terms: `#{msgs['']}` and `#{msgsCore['']}`. The former refers to _br/ufes/inf/nemo/marvin/messages.properties_ (global messages for Marvin) file, whereas the latter points to _br/ufes/inf/nemo/marvin/core/view/messages.properties_ (messages for the CORE package, where _Install System_ and _Log In_ use cases were already implemented). This configuration is present in _WebContent/WEB-INF/faces-config.xml_ and was brought from [the base project](https://github.com/dwws-ufes/jbutler-base-project/). By the way, if you're not implementing a feature from the core subsystem, you should create a new bundle and replace `msgsCore` with its name.
 
-Note: replace msgsCore with your package's if adapting the instructions to another CRUD.
+Back to our CRUD (which is in the core subsystem of Marvin), the references to the global messages are already OK. What we need to provide are the messages for our CRUD in _br/ufes/inf/nemo/marvin/core/view/messages.properties_. As before, JButler provides a template, in _jbutler-templates/crud-messages.properties_. Copy it to the core message bundle and perform the replacements, again using Eclipse's _Edit_ > _Find/Replace..._ feature with the options _Case sensitive_ and _Wrap search_:
 
-TODO: hotkeys da listagem. findObjectById() está presente? Testar todas as hotkeys.
+* `${Entities}` -> `Academics`;
+* `${entities}` -> `academics`;
+* `${Entity}` -> `Academic`;
+* `${entity}` -> `academic`;
+* `${Attribute1}` -> `Name`;
+* `${attribute1}` -> `name`.
+
+Finally, and again, replicate the `name` keys to `birthDate`, `shortName` and `email`, changing the text value accordingly, plus providing placeholder text for the fields that you judge necessary (or, as said before, remove the placeholder attribute from the field).
 
 
+## Try it out!
 
+Deploy the application and open [http://localhost:8080/Marvin/core/manageAcademics/list.faces](http://localhost:8080/Marvin/core/manageAcademics/list.faces) to try it out. Later, you can add a link to the system menu.
 
+The CRUD feature should look like the figures below:
 
+![Listing of existing semesters, as a result of step 3 of the tutorial.](https://raw.github.com/wiki/dwws-ufes/jbutler/images/tutorial-marvin-shot-02.png)
 
+![Form to view, add and edit semesters, as a result of step 3 of the tutorial.](https://raw.github.com/wiki/dwws-ufes/jbutler/images/tutorial-marvin-shot-03.png)
 
 ---
 
 This is as far as the tutorial goes currently, but there's more to [JButler](https://github.com/dwws-ufes/jbutler). Hopefully in the future more steps of the tutorial are written, showing advanced CRUD filters, CRUD validation, the object converter, etc. 
 
-The source code of the [Marvin](https://github.com/dwws-ufes/Marvin) project up to this step of the tutorial can be found here, in [JButler's repository](https://github.com/dwws-ufes/jbutler/tree/master/tutorial/Marvin-part04).
+The source code of the [Marvin](https://github.com/dwws-ufes/Marvin) project used in this tutorial can be found here, in [JButler's repository](https://github.com/dwws-ufes/jbutler/tree/master/tutorial/Marvin).
