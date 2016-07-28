@@ -119,7 +119,7 @@ The `Academic` class extends the `Person` class from the `people` package descri
 
 As said before, the `Academic` class extends the `Person` class. This class, in its turn, extends [JButler](https://github.com/dwws-ufes/jbutler)'s `PersistentObjectSupport`, which is the domain part of the CRUD mini-framework. This part of the framework is actually divided in two classes, each of which providing also an interface:
 
-* `PersistentObjectSupport` (`PersistentObject` interface): provides JPA `@Id` and `@Version` attributes so each domain entity has an artificial ID and implements optimistick locking. This class extends `DomainObjectSupport`;
+* `PersistentObjectSupport` (`PersistentObject` interface): provides JPA `@Id` and `@Version` attributes so each domain entity has an artificial ID and implements optimistic locking. This class extends `DomainObjectSupport`;
 
 * `DomainObjectSupport` (`DomainObject` interface): provides an unique universal identifier (UUID) based on `java.util.UUID` and implements `equals()` and `hashCode()` based on it.
 
@@ -162,10 +162,22 @@ The `controller` package -- the Java part of the _presentation tier_ -- contribu
 
 Annotate the class with `@Named` (from `javax.inject`) and `@SessionScoped` (from `javax.enterprise.context`). Here, make sure to pay close attention and **not** use `javax.faces.bean.SessionScoped`! Although we **are** writing a JSF bean, since we have used CDI elsewhere, we have to always use CDI annotations (i.e., `javax.enterprise.context` ones) instead of the JSF ones. Yes, it's weird and CDI could have been developed in a way to consider JSF annotations, but it wasn't so trust me on this.
 
-We finish our class with two more steps:
+We finish our class with three more steps:
 
 1. Add the annotated attribute `@EJB private ManageAcademicsService manageAcademicsService;` so the service class is injected at the controller by CDI;
 2. Have the `getCrudService()` method return the `manageAcademicsService` attribute.
+3. Add the following line of code to the `initFilters()` method to create a simple filter by academic name:
+
+```java
+addFilter(new SimpleFilter("manageAcademics.filter.byName", "name", getI18nMessage("msgsCore", "manageAcademics.text.filter.byName")));
+```
+
+The `getI18nMessage()` method inherited from [JButler](https://github.com/dwws-ufes/jbutler) retrieves text from a resource bundle registered in JSF. The `msgsCore` resource bundle is already registered in [the base project](https://github.com/dwws-ufes/jbutler-base-project/). So open _Java Resources/src/br/ufes/inf/nemo/marvin/core/view/messages.properties_ and add the following:
+
+```
+# Text for use case "Manage Academics":
+manageAcademics.text.filter.byName = by name
+```
 
 This concludes the `controller` package and the Java part of the CRUD. In summary, we created a CRUD controller inheriting all basic features from the CRUD mini-framework, including methods to display existing objects in a paginated list, switching to a form to create new objects, or to see/update object details and to delete existing objects from the list. Like with the application before, CDI also plays a part here, injecting the service class so the controller can fulfill its role as the mediator between the Web pages and the application's functionality.
 
@@ -173,10 +185,31 @@ We can now finally provide the `view`.
 
 ### The `view` part of the CRUD
 
+In the last (or first?) package of our architecture, we leave the _Java Resources_ part of our Eclipse project and start working with the _WebContent_ section. For the CRUD, we have basically two pages: the listing and the form. The former shows a list with the existing objects and allows the user to delete some of them, whereas the latter contains form fields to display an entity's attributes or to create/update entities.
+
+By now you must have noticed how CRUD functionality is repetitive and even the things that are specific for our domain (the `Academic` class, for instance) could have been inserted as a parameter to a code generation tool (which doesn't exist, by the way, and you're welcome to create one and share!) which would do most of the things we have done so far.
+
+So both the listing and the form pages have pre-written templates that allow you to quickly write them, even if they have dozens of lines of code. They are located in the _jbutler-templates_ folder directly under the project and are called _crud-form.xhtml_ and _crud-list.xhtml_. So, right-click the _WebContent/core_ folder of your project and select _New_ > _Folder_ to create a folder named _manageAcademics_. Then copy the template files to this new folder and rename them _form.xhtml_ and _list.xhtml_.
+
+In these files, some variables in EL expressions have been used to represent the domain-specific aspects of the CRUD. For example:
+
+* `#{msgs['manage${Entities}.title']}`: title of the CRUD page;
+* `#{manage${Entities}Controller}`: the controller class;
+* `#{entity.${attribute1}}`: one of the attributes of the managed entity.
+
+The `${}` notation is **not** part of EL, though. It's just a way to make it easier for us to replace them with their proper names. Given that our controller is called `ManageAcademicsController` and that the academic attributes to show in the listing are `name` and `email`, to start customizing these generic templates to our "Manage Academics" CRUD pages you should use Eclipse's _Edit_ > _Find/Replace..._ feature, check the options _Case sensitive_ and _Wrap search_ and perform the following replacements in both _form.xhtml_ and _list.xhtml_:
+
+* `${Entities}` -> `Academics`;
+* `${attribute1}` -> `name`;
+* `${attribute2}` -> `email`.
+
+This sets up the listing page to show a table with the existing academics, showing their names and e-mails. Feel free to add/remove columns to show/hide attributes depending on your case. Just copy the `<p:column />` code and change it accordingly. It also sets up the form page to show a single field, for the `name` attribute. We thus need to replicate (and adjust) it for the other attributes: `Date birthDate`, `Character gender`, `String shortName` and `String email`.
 
 
-Right-click WebContent/core > New > Folder / manageAcademics
-Copy crud-list.xhtml from WebContent/resources/default/jbutler-templates, rename to list.xhtml
+
+Note: replace msgsCore with your package's if adapting the instructions to another CRUD.
+
+TODO: hotkeys da listagem. findObjectById() está presente? Testar todas as hotkeys.
 
 
 

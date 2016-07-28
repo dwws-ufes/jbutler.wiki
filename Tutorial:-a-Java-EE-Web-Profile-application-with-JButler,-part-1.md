@@ -9,8 +9,8 @@ The running example for this tutorial is [Marvin](https://github.com/dwws-ufes/M
 The following tools and versions were used in this tutorial (newer versions of these tools might also work the same way):
 
 * Java SE Development Kit 8 ([download](http://www.oracle.com/technetwork/java/javase/downloads/));
-* Eclipse IDE for Java EE Developers, codename Mars.2 (version 4.5.2) ([download](http://www.eclipse.org/downloads/));
-* WildFly 10.0.0, certified Java EE 7 ([download](http://wildfly.org/downloads/));
+* Eclipse IDE for Java EE Developers, codename Neon (version 4.6) ([download](http://www.eclipse.org/downloads/));
+* WildFly 10.0, certified Java EE 7 ([download](http://wildfly.org/downloads/));
 * MySQL Community Server 5.6 ([download](http://dev.mysql.com/downloads/mysql/));
 * MySQL Workbench 6.3.6 ([download](http://dev.mysql.com/downloads/tools/workbench/));
 * MySQL Connector/J JDBC Driver v5.1.38 ([download](http://dev.mysql.com/downloads/connector/j/)).
@@ -25,8 +25,8 @@ To deploy our application in WildFly during development more easily, it's recomm
 1. Open Eclipse;
 2. Click on _Help > Eclipse Marketplace..._;
 3. In the _Find_ field, fill in `JBoss Tools`, click the _Go_ button and wait for the results to show up;
-4. Locate the _JBoss Tools 4.3.0.Final_ item (or some other version) at the results and click on its _Install_ button;
-5. Select the item _JBossAS Tools_ and continue the process, restarting Eclipse at the end of the process.
+4. Locate the _JBoss Tools 4.4.0.Final_ item (or some other version) at the results and click on its _Install_ button;
+5. Select the item _JBossAS, WildFly & EAP Server Tools_ and continue the process, restarting Eclipse at the end of the process.
 
 
 With JBoss Tools installed, after Eclipse is restarted switch to the Java EE perspective if not already in it (click on _Window > Open Perspective > Other..._ and select _Java EE_) and open the _Servers_ view (if not available at the bottom part of the perspective, click on _Window > Show View > Servers_). If you just installed Eclipse, the _Servers_ view should be empty. Right-click its blank contents and select _New > Server_. Follow the wizard, selecting _WildFly 10.0_ as the server type and pointing it to `$WILDFLY_HOME` when asked for the server's directory.

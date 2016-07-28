@@ -194,7 +194,7 @@ Here are the steps to copy [JButler](https://github.com/dwws-ufes/jbutler)'s bas
 
 7. **Final fix**: Go back to _Java EE_ perspective and notice your project has an error (if you open the _Markers_ view you'll see is something about its JPA facet). To fix it, right-click the _Marvin_ project, select _Maven > Update project..._ and click _OK_.
 
-Everything should be error-free at this point and if you open _Java Resources > Libraries > Maven Dependencies_ you should see some JARs: `primefaces-5.3.jar`, `bootstrap-1.0.10.jar` and `jbutler-wp-1.2.jar` (versions may vary if these components are updated after this tutorial was written).
+Everything should be error-free at this point and if you open _Java Resources > Libraries > Maven Dependencies_ you should see some JARs: `primefaces-5.3.jar`, `bootstrap-1.0.10.jar` and `jbutler-wp-1.2.2.jar` (versions may vary if these components are updated after this tutorial was written).
 
 If you want, you can delete the _choose_remote_name/master_ branch by right-clicking on it under _Marvin > Branches > Remote Tracking_ at the _Git Repositories_ view and selecting _Delete Branch_. Also, it makes sense to delete or to edit the _README.md_ file, which was fetched from the base project and may cause confusion if you send this new project to a GitHub repository...
 
