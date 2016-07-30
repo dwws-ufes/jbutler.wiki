@@ -190,12 +190,7 @@ We finish our class with three more steps:
 addFilter(new SimpleFilter("manageAcademics.filter.byName", "name", getI18nMessage("msgsCore", "manageAcademics.text.filter.byName")));
 ```
 
-The `getI18nMessage()` method inherited from [JButler](https://github.com/dwws-ufes/jbutler) retrieves text from a resource bundle registered in JSF. The `msgsCore` resource bundle is already registered in [the base project](https://github.com/dwws-ufes/jbutler-base-project/). So open _Java Resources/src/br/ufes/inf/nemo/marvin/core/view/messages.properties_ and add the following:
-
-```
-# Text for use case "Manage Academics":
-manageAcademics.text.filter.byName = by name
-```
+The `getI18nMessage()` method inherited from [JButler](https://github.com/dwws-ufes/jbutler) retrieves text from a resource bundle registered in JSF. The `msgsCore` resource bundle is already registered in [the base project](https://github.com/dwws-ufes/jbutler-base-project/). Don't worry about the `manageAcademics.text.filter.byName` key right now, we will add this and other messages to the `msgsCore` bundle when we deal with the `view` part.
 
 This concludes the `controller` package and the Java part of the CRUD. In summary, we created a CRUD controller inheriting all basic features from the CRUD mini-framework, including methods to display existing objects in a paginated list, switching to a form to create new objects, or to see/update object details and to delete existing objects from the list. Like with the application before, CDI also plays a part here, injecting the service class so the controller can fulfill its role as the mediator between the Web pages and the application's functionality.
 
