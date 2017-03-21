@@ -10,31 +10,31 @@ The following tools and versions were used in this tutorial (newer versions of t
 
 * Java SE Development Kit 8 ([download](http://www.oracle.com/technetwork/java/javase/downloads/));
 * Eclipse IDE for Java EE Developers, codename Neon (version 4.6) ([download](http://www.eclipse.org/downloads/));
-* WildFly 10.0, certified Java EE 7 ([download](http://wildfly.org/downloads/));
-* MySQL Community Server 5.6 ([download](http://dev.mysql.com/downloads/mysql/));
-* MySQL Workbench 6.3.6 ([download](http://dev.mysql.com/downloads/tools/workbench/));
-* MySQL Connector/J JDBC Driver v5.1.38 ([download](http://dev.mysql.com/downloads/connector/j/)).
+* WildFly 10.1, certified Java EE 7 ([download](http://wildfly.org/downloads/));
+* MySQL Community Server 5.7 ([download](http://dev.mysql.com/downloads/mysql/));
+* MySQL Workbench 6.3 ([download](http://dev.mysql.com/downloads/tools/workbench/));
+* MySQL Connector/J JDBC Driver 5.1 ([download](http://dev.mysql.com/downloads/connector/j/)).
 
 Installation instructions vary according to operating system (Linux, MacOS or Windows), therefore we have not included detailed, step-by-step instructions on how to install these tools. In general, for Eclipse and WildFly it's enough to unpack them somewhere in your hard drive. We'll refer to the folder where you unpacked these tools as `$ECLIPSE_HOME` and `$WILDFLY_HOME`, respectively. The JDK and the MySQL server and workbench can be installed using an install wizard downloaded from their website or through your system's package manager (e.g.: `apt-get` in [Ubuntu Linux](http://www.ubuntulinux.com) or any other [Debian](http://www.debian.org)-based distributions). Finally, the Connector/J driver will be used during WildFly's configuration.
 
 
 ### Set-up Eclipse to work with WildFly
 
-To deploy our application in WildFly during development more easily, it's recommended to integrate the IDE Eclipse with the application server WildFly. This is done through JBoss Tool, which can be installed through the following steps:
+To deploy our application in WildFly during development more easily, it's recommended to integrate the IDE Eclipse with the application server WildFly. This is done with some tools provided by JBoss/Red Hat, which can now be installed in a more straightforward way in the latest Eclipse version:
 
 1. Open Eclipse;
-2. Click on _Help > Eclipse Marketplace..._;
-3. In the _Find_ field, fill in `JBoss Tools`, click the _Go_ button and wait for the results to show up;
-4. Locate the _JBoss Tools 4.4.0.Final_ item (or some other version) at the results and click on its _Install_ button;
-5. Select the item _JBossAS, WildFly & EAP Server Tools_ and continue the process, restarting Eclipse at the end of the process.
-
-
-With JBoss Tools installed, after Eclipse is restarted switch to the Java EE perspective if not already in it (click on _Window > Open Perspective > Other..._ and select _Java EE_) and open the _Servers_ view (if not available at the bottom part of the perspective, click on _Window > Show View > Servers_). If you just installed Eclipse, the _Servers_ view should be empty. Right-click its blank contents and select _New > Server_. Follow the wizard, selecting _WildFly 10.0_ as the server type and pointing it to `$WILDFLY_HOME` when asked for the server's directory.
+2. Open the _Servers_ view (if not visible, use the _Window_ > _Show View_ menu);
+3. Click on the _"No servers are available. Click this link to create a new server..."_ link, which is shown when the _Servers_ view is empty. Alternatively, right-click the blank space at the _Servers_ view and select _New_ > _Server_;
+4. Open the _Red Hat JBoss Middleware_ folder and select _JBoss AS, Wildfly, & EAP Server Tools_;
+5. Click _Next_, wait for the download, accept the license terms, click _Finish_ and restart Eclipse;
+6. Repeat steps 2 and 3 to open the _New Server_ dialog again;
+7. This time, open the _JBoss Community_ folder and select _WildFly 10.x_. Click _Next_ twice;
+8. Fill in the server's directory (`$WILDFLY_HOME`) and click _Finish_.
 
 At the end of the wizard, the WildFly server should be at the _Servers_ view. Right-clicking on it allows you to start, stop, restart the server. Try starting the server and if everything is OK you should see as the last message in the _Console_ view something like shown below. Then open http://localhost:8080/ and you should see WildFly's welcome page.
 
 ```
-WildFly Full 10.0.0.Final (WildFly Core 2.0.10.Final) started in 7533ms - Started 267 of 553 services (371 services are lazy, passive or on-demand)
+WildFly Full 10.1.0.Final (WildFly Core 2.2.0.Final) started in 9936ms - Started 331 of 577 services (393 services are lazy, passive or on-demand)
 ```
 
 
@@ -44,7 +44,7 @@ WildFly comes with an [H2 Database](http://www.h2database.com) driver configured
 
 1. In the folder `$WILDFLY_HOME/modules`, create the following directory structure: `com/mysql/main` (we are using `/` to separate sub-directories; Windows users should replace it with `\`);
 
-2. Unpack the MySQL Connector/J JDBC Driver you downloaded earlier and copy the file `mysql-connector-java-5.1.38-bin.jar` to the newly created folder `$WILDFLY_HOME/modules/com/mysql/main`. If you downloaded a different version of Connector/J, adjust the name accordingly;
+2. Unpack the MySQL Connector/J JDBC Driver you downloaded earlier and copy the file `mysql-connector-java-5.1.41-bin.jar` to the newly created folder `$WILDFLY_HOME/modules/com/mysql/main`. If you downloaded a different version of Connector/J, adjust the name accordingly;
 
 3. Still at `$WILDFLY_HOME/modules/com/mysql/main`, create a file named `module.xml` with the following contents (again if you downloaded a different version of Connector/J, adjust the name accordingly):
 	
@@ -52,7 +52,7 @@ WildFly comes with an [H2 Database](http://www.h2database.com) driver configured
 	<?xml version="1.0" encoding="UTF-8"?>
 	<module xmlns="urn:jboss:module:1.1" name="com.mysql">
 		<resources>
-			<resource-root path="mysql-connector-java-5.1.38-bin.jar"/>
+			<resource-root path="mysql-connector-java-5.1.41-bin.jar"/>
 		</resources>
 		<dependencies>
 			<module name="javax.api"/>

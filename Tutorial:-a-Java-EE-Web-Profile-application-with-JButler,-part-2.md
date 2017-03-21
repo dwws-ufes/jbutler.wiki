@@ -37,29 +37,28 @@ While we could configure JPA to connect to the database we have just created in 
 To create a JTA datasource for _Marvin_ in WildFly, open the file `$WILDFLY_HOME/standalone/configuration/standalone.xml` and look for the tag `<subsystem xmlns="urn:jboss:domain:datasources:4.0">`. Inside this tag, there is a `<datasources>` tag which holds the configuration for the `java:jboss/datasources/ExampleDS` datasource that WildFly comes with. Next to it, add a datasource for the `marvin` database in MySQL:
 
 ```xml
-<datasource jndi-name="java:jboss/datasources/Marvin" pool-name="MarvinPool" enabled="true" jta="true" use-java-context="true">
-	<connection-url>jdbc:mysql://localhost:3306/marvin?useSSL=false</connection-url>
-	<driver>mysql</driver>
-	<security>
-		<user-name>marvin</user-name>
-		<password>marvin</password>
-	</security>
+<datasource jta="true" jndi-name="java:jboss/datasources/Marvin" pool-name="MarvinPool" enabled="true" use-java-context="true">
+    <connection-url>jdbc:mysql://localhost:3306/marvin</connection-url>
+    <driver>mysql</driver>
+    <security>
+        <user-name>marvin</user-name>
+        <password>marvin</password>
+    </security>
 </datasource>
 ```
 
-> The `?useSSL=false` option is a requirement for newer versions of MySQL Connector/J, explicitly turning off SSL, as reported by [Claudenir](https://github.com/claudenirmf) (thanks!). You may want to try without this option or, even better, learn more about MySQL and SSL if you need a secure connection with your database.
+> If you have SSL problems connecting to the MySQL database with Connector/J, try to append `?useSSL=false` to the connection URL. (Thanks [Claudenir](https://github.com/claudenirmf) for the tip!).
 
 It's a good idea, at this point, to test if the MySQL driver and the data source were properly configured in WildFly. To do this, start the server from within Eclipse's _Servers_ view and verify that the console outputs no errors or exceptions. Instead, you should see messages similar to these (`...` indicates other messages in between):
 
 ```
-INFO  [org.jboss.modules] (main) JBoss Modules version 1.5.1.Final
+INFO  [org.jboss.modules] (main) JBoss Modules version 1.5.2.Final
 ...
-INFO  [org.jboss.as.connector.deployers.jdbc] (MSC service thread 1-7) WFLYJCA0018: Started Driver service with driver-name = mysql
+INFO  [org.jboss.as.connector.deployers.jdbc] (MSC service thread 1-4) WFLYJCA0018: Started Driver service with driver-name = mysql
 ...
-INFO  [org.jboss.as.connector.subsystems.datasources] (MSC service thread 1-5) WFLYJCA0001: Bound data source [java:jboss/datasources/Marvin]
+INFO  [org.jboss.as.connector.subsystems.datasources] (MSC service thread 1-3) WFLYJCA0001: Bound data source [java:jboss/datasources/Marvin]
 ...
-INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: WildFly Full 10.0.0.Final (WildFly Core 2.0.10.Final) started in 5618ms - Started 274 of 560 services (372 services are lazy, passive or on-demand)
-
+INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: WildFly Full 10.1.0.Final (WildFly Core 2.2.0.Final) started in 22253ms - Started 734 of 970 services (405 services are lazy, passive or on-demand)
 ```
 
 
@@ -198,7 +197,7 @@ Everything should be error-free at this point and if you open _Java Resources > 
 
 If you want, you can delete the _choose_remote_name/master_ branch by right-clicking on it under _Marvin > Branches > Remote Tracking_ at the _Git Repositories_ view and selecting _Delete Branch_. Also, it makes sense to delete or to edit the _README.md_ file, which was fetched from the base project and may cause confusion if you send this new project to a GitHub repository...
 
-There's one down side of copying [JButler](https://github.com/dwws-ufes/jbutler)'s base project this way: if we deploy it, WildFly will think that the web application is called _jbutler-base-project_ instead of _Marvin_. This is because _Marvin_ inherits from the base project is its Web context root name. Right-click the _Marvin_ project and select _Properties_. Then, at the _Web Project Settings_ section, change the _Context root_ field contents from `jbutler-base-project` to `Marvin` and click _OK_.
+There's one down side of copying [JButler](https://github.com/dwws-ufes/jbutler)'s base project this way: if we deploy it, WildFly will think that the web application is called _jbutler-base-project_ instead of _Marvin_. This is because _Marvin_ inherits from the base project its Web context root name. Right-click the _Marvin_ project and select _Properties_. Then, at the _Web Project Settings_ section, change the _Context root_ field contents from `jbutler-base-project` to `Marvin` and click _OK_.
 
 However, that does not fix it completely, thanks to an [Eclipse bug](http://stackoverflow.com/questions/2174581/why-when-i-rename-a-project-in-eclipse-does-tomcat-not-pick-up-the-new-resource). A configuration file, more precisely _.settings/org.eclipse.wst.common.component_ keeps two references to the old project name. To change it, click on _Search > File_, fill in the _Containing text_ field with `jbutler-base-project` and click _Search_. The _Search_ view will show _Marvin > .settings > org.eclipse.wst.common.component_ and if you expand it, you'll see the two places the `jbutler-base-project` name still lingers there and also in the `<artifactId />` tag of _pom.xml_. Change them to `Marvin` (I belive for Maven's _pom.xml_ the correct is `marvin`, lower case), save and now you're done. 
 
