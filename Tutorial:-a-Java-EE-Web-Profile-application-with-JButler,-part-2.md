@@ -1,7 +1,7 @@
 In this step we create the [Marvin](https://github.com/dwws-ufes/Marvin) project and set it up to use [JButler](https://github.com/dwws-ufes/jbutler).
 
 > **Note:**
-> 
+>
 > This tutorial could be used in two ways: (a) to implement a feature in [Marvin](https://github.com/dwws-ufes/Marvin) using [JButler](https://github.com/dwws-ufes/jbutler) to experiment it; or (b) to bootstrap a new system. In the latter case, you should replace all occurrences of `marvin` or _Marvin_ with your system's name.
 
 
@@ -32,7 +32,7 @@ You can now close MySQL Workbench.
 
 ## Datasource configuration in WildFly
 
-While we could configure JPA to connect to the database we have just created in a configuration file in our project, creating a datasource for it in WildFly allows us to use JTA (Java Transaction API), another standard from Java EE, which provides us with automatic transaction management. 
+While we could configure JPA to connect to the database we have just created in a configuration file in our project, creating a datasource for it in WildFly allows us to use JTA (Java Transaction API), another standard from Java EE, which provides us with automatic transaction management.
 
 To create a JTA datasource for _Marvin_ in WildFly, open the file `$WILDFLY_HOME/standalone/configuration/standalone.xml` and look for the tag `<subsystem xmlns="urn:jboss:domain:datasources:4.0">`. Inside this tag, there is a `<datasources>` tag which holds the configuration for the `java:jboss/datasources/ExampleDS` datasource that WildFly comes with. Next to it, add a datasource for the `marvin` database in MySQL:
 
@@ -68,7 +68,7 @@ We are finally ready to move to Eclipse and start developing our application. In
 
 > **Why do it this way?**
 >
-> [JButler](https://github.com/dwws-ufes/jbutler)'s base project is basically a copy of [Marvin](https://github.com/dwws-ufes/Marvin) before any of its modules were developed, so the only features that are implemented are _Install System_, _Log in_ and _Log out_, which are fairly common in many information systems, so you might as well reuse them instead of creating them from scratch. 
+> [JButler](https://github.com/dwws-ufes/jbutler)'s base project is basically a copy of [Marvin](https://github.com/dwws-ufes/Marvin) before any of its modules were developed, so the only features that are implemented are _Install System_, _Log in_ and _Log out_, which are fairly common in many information systems, so you might as well reuse them instead of creating them from scratch.
 >
 > Moreover, the base project already has [Marvin](https://github.com/dwws-ufes/Marvin)'s decorator, which is based on [AdminLTE](https://almsaeedstudio.com/preview), a responsive, HTML5 free web design. Also, some base files that are used by [JButler](https://github.com/dwws-ufes/jbutler) are also already there.
 >
@@ -145,7 +145,7 @@ Here are the steps to copy [JButler](https://github.com/dwws-ufes/jbutler)'s bas
     </projectDescription>
     ```
     The lines between `<<<<<<< HEAD` and `=======` belong to _Marvin_, whereas the lines between `=======` and `>>>>>>> refs/remotes/choose_remote_name/master` belong to the base project, explaining the conflict. To manually merge this conflict, keep the `<name>Marvin</name>` from _Marvin_'s version of the file, but use all the other tags from the base project version. Don't forget to remove the lines starting with `=======`, `<<<<<<<` and `>>>>>>>`. After you do that, right-click `.project` and select _Mark as Merged_. Your `.project` file should end up like this:
-    
+
     ```xml
     <?xml version="1.0" encoding="UTF-8"?>
     <projectDescription>
@@ -199,9 +199,11 @@ If you want, you can delete the _choose_remote_name/master_ branch by right-clic
 
 There's one down side of copying [JButler](https://github.com/dwws-ufes/jbutler)'s base project this way: if we deploy it, WildFly will think that the web application is called _jbutler-base-project_ instead of _Marvin_. This is because _Marvin_ inherits from the base project its Web context root name. Right-click the _Marvin_ project and select _Properties_. Then, at the _Web Project Settings_ section, change the _Context root_ field contents from `jbutler-base-project` to `Marvin` and click _OK_.
 
-However, that does not fix it completely, thanks to an [Eclipse bug](http://stackoverflow.com/questions/2174581/why-when-i-rename-a-project-in-eclipse-does-tomcat-not-pick-up-the-new-resource). A configuration file, more precisely _.settings/org.eclipse.wst.common.component_ keeps two references to the old project name. To change it, click on _Search > File_, fill in the _Containing text_ field with `jbutler-base-project` and click _Search_. The _Search_ view will show _Marvin > .settings > org.eclipse.wst.common.component_ and if you expand it, you'll see the two places the `jbutler-base-project` name still lingers there and also in the `<artifactId />` tag of _pom.xml_. Change them to `Marvin` (I belive for Maven's _pom.xml_ the correct is `marvin`, lower case), save and now you're done. 
+However, that does not fix it completely, thanks to an [Eclipse bug](http://stackoverflow.com/questions/2174581/why-when-i-rename-a-project-in-eclipse-does-tomcat-not-pick-up-the-new-resource). A configuration file, more precisely _.settings/org.eclipse.wst.common.component_ keeps two references to the old project name. To change it, click on _Search > File_, fill in the _Containing text_ field with `jbutler-base-project` and click _Search_. The _Search_ view will show _Marvin > .settings > org.eclipse.wst.common.component_ and if you expand it, you'll see the two places the `jbutler-base-project` name still lingers there and also in the `<artifactId />` tag of _pom.xml_. Change them to `Marvin` (I belive for Maven's _pom.xml_ the correct is `marvin`, lower case), save and now you're done.
 
-Finally, make sure that the `<wb-module deploy-name="">` tag in _.settings/org.eclipse.wst.common.component_ contains the same name as the context root of your WebApp. It may contain a version suffix (e.g., `Marvin-1.2.2`), so remove it (e.g., make it `Marvin`).
+You might also want to make sure that the `<wb-module deploy-name="">` tag in _.settings/org.eclipse.wst.common.component_ contains the same name as the context root of your WebApp. It may contain a version suffix (e.g., `Marvin-1.2.2`), so remove it (e.g., make it `Marvin`).
+
+Finally, it is possible that Maven will fail to retrieve some of the project's dependencies due to a problem with SSL certificates. If that happens, please read [the README file at Marvin's repository](https://github.com/dwws-ufes/Marvin#maven-primefaces-and-ssl-certificates) to learn how to solve it.
 
 
 
