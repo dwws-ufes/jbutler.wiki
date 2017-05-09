@@ -100,7 +100,7 @@ public class AcademicJPADAO extends BaseJPADAO<Academic> implements AcademicDAO 
 
 `AcademicJPADAO` extends `BaseJPADAO<Academic>`, inheriting all the good stuff, already adapted to `Academic` (the `@Entity`) as the choice for the generic type. The method that needs to be implemented is `getEntityManager()`, which should return the entity manager, injected into `AcademicJPADAO` by CDI via `@PersistenceContext`.
 
-In summary, we provided a DAO (divided in interface and implementation) that inherits all basic DAO features (save, retrieve, delete, etc.) from the CRUD mini-framework. The DAO class asks JPA for the _persistence context_, receiving _automagically_ from CDI an _entity manager_ object capable of communicating with the database through object/relational mapping (i.e. Hibernate). Being a stateless EJB, this class can be injected by CDI wherever it's needed. 
+In summary, we provided a DAO (divided in interface and implementation) that inherits all basic DAO features (save, retrieve, delete, etc.) from the CRUD mini-framework. The DAO class asks JPA for the _persistence context_, receiving _automagically_ from CDI an _entity manager_ object capable of communicating with the database through object/relational mapping (i.e. Hibernate). Being a stateless EJB, this class can be injected by CDI wherever it's needed.
 
 
 ## The business tier
@@ -132,7 +132,7 @@ The `application` package contribution for this CRUD is the service that impleme
 Right-click `Java Resources/src/br.ufes.inf.nemo.marvin.core.application`, choose _New_ > _Interface_ and fill in:
 
 * _Name_: `ManageAcademicsService`;
-* In _Extended interfaces_, click _Add..._ and add `br.ufes.inf.nemo.jbutler.ejb.application.CrudService<br.ufes.inf.nemo.marvin.core.domain.Academic>`. 
+* In _Extended interfaces_, click _Add..._ and add `br.ufes.inf.nemo.jbutler.ejb.application.CrudService<br.ufes.inf.nemo.marvin.core.domain.Academic>`.
 
 The service interface should also be a `@Local` EJB. For the implementation, right-click `Java Resources/src/br.ufes.inf.nemo.marvin.core.application`, select _New_ > _Class_ and fill in:
 
@@ -142,7 +142,7 @@ The service interface should also be a `@Local` EJB. For the implementation, rig
 
 Then, there are three simple steps to (almost) finish:
 
-1. Mark the class as `@Stateless` (like the DAO);
+1. Mark the class as `@Stateless` (like the DAO) and `@PermitAll` (because we are not yet implementing authentication and authorization);
 2. Add the annotated attribute `@EJB private AcademicDAO academicDAO;` (notice we refer to the DAO's interface and ask CDI to automatically inject it using the `javax.ejb.EJB` annotation); and
 3. Have the `getDAO()` method return the `academicDAO` attribute.
 
@@ -156,10 +156,10 @@ protected Academic validate(Academic newEntity, Academic oldEntity) {
 	// New academics must have their creation date set.
 	Date now = new Date(System.currentTimeMillis());
 	if (oldEntity == null) newEntity.setCreationDate(now);
-	
+
 	// All academics have their last update date set when persisted.
 	newEntity.setLastUpdateDate(now);
-	
+
 	return newEntity;
 }
 ```
@@ -176,7 +176,7 @@ At this tier, concerning the _Manage Academics_ CRUD, we must have the controlle
 The `controller` package -- the Java part of the _presentation tier_ -- contributes with a single class to the CRUD (no need to split between interface and implementation, as the controller is used by the Web pages via EL, not injected by CDI as the service and the DAO are). As before, [JButler](https://github.com/dwws-ufes/jbutler) has a base class to help. Right-click `Java Resources/src/br.ufes.inf.nemo.marvin.core.controller` and select _New_ > _Class_. Then fill in:
 
 * _Name_ = `ManageAcademicsController`;
-* _Superclass_ = `br.ufes.inf.nemo.jbutler.ejb.controller.CrudController<br.ufes.inf.nemo.marvin.core.domain.Academic>`. 
+* _Superclass_ = `br.ufes.inf.nemo.jbutler.ejb.controller.CrudController<br.ufes.inf.nemo.marvin.core.domain.Academic>`.
 
 Annotate the class with `@Named` (from `javax.inject`) and `@SessionScoped` (from `javax.enterprise.context`). Here, make sure to pay close attention and **not** use `javax.faces.bean.SessionScoped`! Although we **are** writing a JSF bean, since we have used CDI elsewhere, we have to always use CDI annotations (i.e., `javax.enterprise.context` ones) instead of the JSF ones. Yes, it's weird and CDI could have been developed in a way to consider JSF annotations, but it wasn't so trust me on this.
 
@@ -265,6 +265,6 @@ The CRUD feature should look like the figures below:
 
 ---
 
-This is as far as the tutorial goes currently, but there's more to [JButler](https://github.com/dwws-ufes/jbutler). Hopefully in the future more steps of the tutorial are written, showing advanced CRUD filters, CRUD validation, the object converter, etc. 
+This is as far as the tutorial goes currently, but there's more to [JButler](https://github.com/dwws-ufes/jbutler). Hopefully in the future more steps of the tutorial are written, showing advanced CRUD filters, CRUD validation, the object converter, etc.
 
 The source code of the [Marvin](https://github.com/dwws-ufes/Marvin) project used in this tutorial can be found here, in [JButler's repository](https://github.com/dwws-ufes/jbutler/tree/master/tutorial/Marvin).
