@@ -82,7 +82,7 @@ Here are the steps to copy [JButler](https://github.com/dwws-ufes/jbutler)'s bas
 
 2. **Create a Git repository in the project folder**: click on the _Window > Show View > Other..._ menu and select _Git > Git Repositories_ and click OK. In that view, click on the fourth icon of the toolbar (whose tooltip is _Create a new Git repository and add to this view_), select the _Marvin_ directory in your workspace and click _Finish_;
 
-3. **Commit the simple project**: right-click the new _Marvin_ repository and select _Commit_. Write a commit message (e.g., _Empty project configuration_), select all files (actually there's just one, the `.project` file with your project's configuration) and click _Commit_. This will create the _master_ branch at your local repository;
+3. **Commit the simple project**: right-click the new _Marvin_ repository and select _Commit_. Write a commit message (e.g., _Empty project configuration_), move all files from _Unstaged Changes_ to _Staged Changes_ (actually there's just one, the `.project` file with your project's configuration) and click _Commit_. This will create the _master_ branch at your local repository;
 
 4. **Copy the contents from the base project**: Right-click the _Marvin_ repository again and select _Remote > Fetch_. Fill in `https://github.com/dwws-ufes/jbutler-base-project.git` at the _URI_ field and click _Next_. Click on the _Add All Branches Spec_ button and then _Finish_. This will copy the contents of the base project to a _choose_remote_name/master_ branch at your local repository;
 

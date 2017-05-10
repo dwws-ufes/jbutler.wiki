@@ -187,7 +187,7 @@ We finish our class with three more steps:
 3. Add the following line of code to the `initFilters()` method to create a simple filter by academic name:
 
 ```java
-addFilter(new SimpleFilter("manageAcademics.filter.byName", "name", getI18nMessage("msgsCore", "manageAcademics.text.filter.byName")));
+addFilter(new LikeFilter("manageAcademics.filter.byName", "name", getI18nMessage("msgsCore", "manageAcademics.text.filter.byName")));
 ```
 
 The `getI18nMessage()` method inherited from [JButler](https://github.com/dwws-ufes/jbutler) retrieves text from a resource bundle registered in JSF. The `msgsCore` resource bundle is already registered in [the base project](https://github.com/dwws-ufes/jbutler-base-project/). Don't worry about the `manageAcademics.text.filter.byName` key right now, we will add this and other messages to the `msgsCore` bundle when we deal with the `view` part.
@@ -222,7 +222,7 @@ To make that task easier, I suggest you copy the `<ui:decorate />` tag from the 
 
 * The `<p:inputText />` tag comes with the `pt:placeholder` attribute, which uses JSF passthrough to set an HTML5 placeholder attribute (like a tooltip, but better) in the input field. It should contain an explanation of the field, so if you think the label is enough to explain what a given field means, just delete the `pt:placeholder` attribute;
 
-* That same tag in the template does not contain the `required="true"` attribute and you should add it to the required fields;
+* That same tag in the template contains the `required="true"` attribute and you should remove it from the fields that are optional (not requried);
 
 * For the birth date field, we should provide a date/time converter specifying we're interested only in the date part and which format is expected (e.g., dd/MM/yyyy). Moreover, we could use a masked input `<p:inputMask />` instead for an enhanced user experience:
 
