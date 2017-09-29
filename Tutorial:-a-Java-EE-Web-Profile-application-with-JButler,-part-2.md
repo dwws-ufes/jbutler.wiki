@@ -82,13 +82,13 @@ Here are the steps to copy [JButler](https://github.com/dwws-ufes/jbutler)'s bas
 
 2. **Manually rename the project**: Eclipse uses the name `jbutler-base-project` as the name of the project in a few files. If we manually change it to another name (e.g. `Marvin`), that's the name Eclipse will recognize when we import it next. To do that, edit the following files using your favorite text editor, and replace the occurrences of the project name:
 
-- `.project` (1 occurrence);
-- `.settings/org.eclipse.wst.common.component` (2 occurrences, including one with a version number -- remove the number);
-- `pom.xml` (1 occurrence, and you might want to change the `groupId` as well).
+	- `.project` (1 occurrence);
+	- `.settings/org.eclipse.wst.common.component` (2 occurrences, including one with a version number -- remove the number);
+	- `pom.xml` (1 occurrence, and you might want to change the `groupId` as well).
 
-4. **Import the project in Eclipse**: in Eclipse, click on the _File > Import..._ menu, select _General > Existing Projects into Workspace_ and click _Next_. Point to the directory of the downloaded/cloned project (which you can also rename, if you want) in the _Select root directory_ field and click _Finish_;
+3. **Import the project in Eclipse**: in Eclipse, click on the _File > Import..._ menu, select _General > Existing Projects into Workspace_ and click _Next_. Point to the directory of the downloaded/cloned project (which you can also rename, if you want) in the _Select root directory_ field and click _Finish_;
 
-5. **Check everything is fine**: Check if your project has any errors (in the _Markers_ view). Some common problems can be fixed by right-clicking the project, selecting _Maven > Update project..._ and clicking _OK_. Another common source of projects is the name of your Application Server in your Eclipse installation being different than the one used in the base project. In that case, right-click your project, select _Properties_, open _Targeted Runtimes_ and select the name of the application server installed in your Eclipse instance and click _Apply and Close_. Finally, it is possible that Maven will fail to retrieve some of the project's dependencies due to a problem with SSL certificates. If that happens, please read [the README file at Marvin's repository](https://github.com/dwws-ufes/Marvin#maven-primefaces-and-ssl-certificates) to learn how to solve it.
+4. **Check everything is fine**: Check if your project has any errors (in the _Markers_ view). Some common problems can be fixed by right-clicking the project, selecting _Maven > Update project..._ and clicking _OK_. Another common source of projects is the name of your Application Server in your Eclipse installation being different than the one used in the base project. In that case, right-click your project, select _Properties_, open _Targeted Runtimes_ and select the name of the application server installed in your Eclipse instance and click _Apply and Close_. Finally, it is possible that Maven will fail to retrieve some of the project's dependencies due to a problem with SSL certificates. If that happens, please read [the README file at Marvin's repository](https://github.com/dwws-ufes/Marvin#maven-primefaces-and-ssl-certificates) to learn how to solve it.
 
 Everything should be error-free at this point and if you open _Java Resources > Libraries > Maven Dependencies_ you should see some JARs: `primefaces-6.1.jar`, `bootstrap-1.0.10.jar` and `jbutler-wp-1.2.4.jar` (versions may vary if these components are updated after this tutorial was written).
 
