@@ -72,138 +72,25 @@ We are finally ready to move to Eclipse and start developing our application. In
 >
 > Moreover, the base project already has [Marvin](https://github.com/dwws-ufes/Marvin)'s decorator, which is based on [AdminLTE](https://almsaeedstudio.com/preview), a responsive, HTML5 free web design. Also, some base files that are used by [JButler](https://github.com/dwws-ufes/jbutler) are also already there.
 >
-> If, however, you'd like to start your own project from scratch, what you need to do is to create a new Dynamic Web Project targeted to the Wildfly server, convert it to a Maven project and then add [JButler](https://github.com/dwws-ufes/jbutler) as a dependency, as explained in [JButler's README file](https://github.com/dwws-ufes/jbutler/blob/master/README.md).
+> If, however, you'd like to start your own project from scratch, what you need to do is to create a new Dynamic Web Project targeted to the Wildfly server, convert it to a Maven project and then add [JButler](https://github.com/dwws-ufes/jbutler) as a dependency, as explained in [JButler's README file](https://github.com/dwws-ufes/jbutler/blob/master/README.md). You'd have to create your own main decorator and facelet components decorators.
 >
 > Enough explanation, let's move on.
 
 Here are the steps to copy [JButler](https://github.com/dwws-ufes/jbutler)'s base project contents into a new Eclipse project:
 
-1. **Create a simple project**: in Eclipse, click on the _File > New > Project..._ menu and select _General > Project_ (yes, the simplest project type, not even a Java project) and click _Next_. Call it _Marvin_ (_Project name_ field) and click _Finish_;
+1. **Download the base project**: clone or download the base project from [Github](https://github.com/dwws-ufes/jbutler-base-project). If you clone it, make sure to remove the remote repository (`git remote rm origin`) as you will not be able to push changes to it (and it doesn't make sense, anyways). You can always add a new remote repository later (`git remote add <git url>`);
 
-2. **Create a Git repository in the project folder**: click on the _Window > Show View > Other..._ menu and select _Git > Git Repositories_ and click OK. In that view, click on the fourth icon of the toolbar (whose tooltip is _Create a new Git repository and add to this view_), select the _Marvin_ directory in your workspace and click _Finish_;
+2. **Manually rename the project**: Eclipse uses the name `jbutler-base-project` as the name of the project in a few files. If we manually change it to another name (e.g. `Marvin`), that's the name Eclipse will recognize when we import it next. To do that, edit the following files using your favorite text editor, and replace the occurrences of the project name:
 
-3. **Commit the simple project**: right-click the new _Marvin_ repository and select _Commit_. Write a commit message (e.g., _Empty project configuration_), move all files from _Unstaged Changes_ to _Staged Changes_ (actually there's just one, the `.project` file with your project's configuration) and click _Commit_. This will create the _master_ branch at your local repository;
+- `.project` (1 occurrence);
+- `.settings/org.eclipse.wst.common.component` (2 occurrences, including one with a version number -- remove the number);
+- `pom.xml` (1 occurrence, and you might want to change the `groupId` as well).
 
-4. **Copy the contents from the base project**: Right-click the _Marvin_ repository again and select _Remote > Fetch_. Fill in `https://github.com/dwws-ufes/jbutler-base-project.git` at the _URI_ field and click _Next_. Click on the _Add All Branches Spec_ button and then _Finish_. This will copy the contents of the base project to a _choose_remote_name/master_ branch at your local repository;
+4. **Import the project in Eclipse**: in Eclipse, click on the _File > Import..._ menu, select _General > Existing Projects into Workspace_ and click _Next_. Point to the directory of the downloaded/cloned project (which you can also rename, if you want) in the _Select root directory_ field and click _Finish_;
 
-5. **Merge the branches**: right-click the _Marvin_ repository once again and click on _Merge..._. Select the _choose_remote_name/master_ branch under _Remote Tracking_, change _Merge options_ to the _Squash_ option and click on _Merge_. This will squash all commits that were imported from the GitHub remote repository into a single merge commit and will cause an (expected) conflict (denoted by the red arrows icon over the project's folder) concerning the `.project` file, since both _Marvin_ and _jbutler-base-project_ projects have one of those. Since this is an essencial file to Eclipse, this conflict will cause an error message to appear. Don't panic and click _OK_, we'll fix it next;
-
-6. **Resolve the conflict**: right-click the _Marvin_ project under _Project Explorer_, select _Team > Synchronize Workspace_. Eclipse will automatically switch to the _Team Synchronizing_ perspective, which shows the _Synchronize_ view at the left-hand side of the window, in which you can see all files in the _Marvin_ repository, including Eclipse's `.project` configuration file, the file in conflict (look for the red arrows icon). This is what you'll see when you double-click and open it:
-
-    ```xml
-    <?xml version="1.0" encoding="UTF-8"?>
-    <projectDescription>
-    <<<<<<< HEAD
-        <name>Marvin</name>
-        <comment></comment>
-        <projects>
-        </projects>
-        <buildSpec>
-        </buildSpec>
-        <natures>
-    =======
-        <name>jbutler-base-project</name>
-        <comment></comment>
-        <projects>
-        </projects>
-        <buildSpec>
-            <buildCommand>
-                <name>org.eclipse.wst.jsdt.core.javascriptValidator</name>
-                <arguments>
-                </arguments>
-            </buildCommand>
-            <buildCommand>
-                <name>org.eclipse.jdt.core.javabuilder</name>
-                <arguments>
-                </arguments>
-            </buildCommand>
-            <buildCommand>
-                <name>org.eclipse.wst.common.project.facet.core.builder</name>
-                <arguments>
-                </arguments>
-            </buildCommand>
-            <buildCommand>
-                <name>org.eclipse.wst.validation.validationbuilder</name>
-                <arguments>
-                </arguments>
-            </buildCommand>
-            <buildCommand>
-                <name>org.eclipse.m2e.core.maven2Builder</name>
-                <arguments>
-                </arguments>
-            </buildCommand>
-        </buildSpec>
-        <natures>
-            <nature>org.eclipse.m2e.core.maven2Nature</nature>
-            <nature>org.eclipse.jem.workbench.JavaEMFNature</nature>
-            <nature>org.eclipse.wst.common.modulecore.ModuleCoreNature</nature>
-            <nature>org.eclipse.wst.common.project.facet.core.nature</nature>
-            <nature>org.eclipse.jdt.core.javanature</nature>
-            <nature>org.eclipse.wst.jsdt.core.jsNature</nature>
-    >>>>>>> refs/remotes/choose_remote_name/master
-        </natures>
-    </projectDescription>
-    ```
-    The lines between `<<<<<<< HEAD` and `=======` belong to _Marvin_, whereas the lines between `=======` and `>>>>>>> refs/remotes/choose_remote_name/master` belong to the base project, explaining the conflict. To manually merge this conflict, keep the `<name>Marvin</name>` from _Marvin_'s version of the file, but use all the other tags from the base project version. Don't forget to remove the lines starting with `=======`, `<<<<<<<` and `>>>>>>>`. After you do that, right-click `.project` and select _Mark as Merged_. Your `.project` file should end up like this:
-
-    ```xml
-    <?xml version="1.0" encoding="UTF-8"?>
-    <projectDescription>
-        <name>Marvin</name>
-        <comment></comment>
-        <projects>
-        </projects>
-        <buildSpec>
-            <buildCommand>
-                <name>org.eclipse.wst.jsdt.core.javascriptValidator</name>
-                <arguments>
-                </arguments>
-            </buildCommand>
-            <buildCommand>
-                <name>org.eclipse.jdt.core.javabuilder</name>
-                <arguments>
-                </arguments>
-            </buildCommand>
-            <buildCommand>
-                <name>org.eclipse.wst.common.project.facet.core.builder</name>
-                <arguments>
-                </arguments>
-            </buildCommand>
-            <buildCommand>
-                <name>org.eclipse.wst.validation.validationbuilder</name>
-                <arguments>
-                </arguments>
-            </buildCommand>
-            <buildCommand>
-                <name>org.eclipse.m2e.core.maven2Builder</name>
-                <arguments>
-                </arguments>
-            </buildCommand>
-        </buildSpec>
-        <natures>
-            <nature>org.eclipse.m2e.core.maven2Nature</nature>
-            <nature>org.eclipse.jem.workbench.JavaEMFNature</nature>
-            <nature>org.eclipse.wst.common.modulecore.ModuleCoreNature</nature>
-            <nature>org.eclipse.wst.common.project.facet.core.nature</nature>
-            <nature>org.eclipse.jdt.core.javanature</nature>
-            <nature>org.eclipse.wst.jsdt.core.jsNature</nature>
-        </natures>
-    </projectDescription>
-    ```    
-
-7. **Final fix**: Go back to _Java EE_ perspective and notice your project has an error (if you open the _Markers_ view you'll see is something about its JPA facet). To fix it, right-click the _Marvin_ project, select _Maven > Update project..._ and click _OK_.
+5. **Check everything is fine**: Check if your project has any errors (in the _Markers_ view). Some common problems can be fixed by right-clicking the project, selecting _Maven > Update project..._ and clicking _OK_. Another common source of projects is the name of your Application Server in your Eclipse installation being different than the one used in the base project. In that case, right-click your project, select _Properties_, open _Targeted Runtimes_ and select the name of the application server installed in your Eclipse instance and click _Apply and Close_. Finally, it is possible that Maven will fail to retrieve some of the project's dependencies due to a problem with SSL certificates. If that happens, please read [the README file at Marvin's repository](https://github.com/dwws-ufes/Marvin#maven-primefaces-and-ssl-certificates) to learn how to solve it.
 
 Everything should be error-free at this point and if you open _Java Resources > Libraries > Maven Dependencies_ you should see some JARs: `primefaces-6.1.jar`, `bootstrap-1.0.10.jar` and `jbutler-wp-1.2.4.jar` (versions may vary if these components are updated after this tutorial was written).
-
-If you want, you can delete the _choose_remote_name/master_ branch by right-clicking on it under _Marvin > Branches > Remote Tracking_ at the _Git Repositories_ view and selecting _Delete Branch_. Also, it makes sense to delete or to edit the _README.md_ file, which was fetched from the base project and may cause confusion if you send this new project to a GitHub repository...
-
-There's one down side of copying [JButler](https://github.com/dwws-ufes/jbutler)'s base project this way: if we deploy it, WildFly will think that the web application is called _jbutler-base-project_ instead of _Marvin_. This is because _Marvin_ inherits from the base project its Web context root name. Right-click the _Marvin_ project and select _Properties_. Then, at the _Web Project Settings_ section, change the _Context root_ field contents from `jbutler-base-project` to `Marvin` and click _OK_.
-
-However, that does not fix it completely, thanks to an [Eclipse bug](http://stackoverflow.com/questions/2174581/why-when-i-rename-a-project-in-eclipse-does-tomcat-not-pick-up-the-new-resource). A configuration file, more precisely _.settings/org.eclipse.wst.common.component_ keeps two references to the old project name. To change it, click on _Search > File_, fill in the _Containing text_ field with `jbutler-base-project` and click _Search_. The _Search_ view will show _Marvin > .settings > org.eclipse.wst.common.component_ and if you expand it, you'll see the two places the `jbutler-base-project` name still lingers there and also in the `<artifactId />` tag of _pom.xml_. Change them to `Marvin` (I belive for Maven's _pom.xml_ the correct is `marvin`, lower case), save and now you're done.
-
-You might also want to make sure that the `<wb-module deploy-name="">` tag in _.settings/org.eclipse.wst.common.component_ contains the same name as the context root of your WebApp. It may contain a version suffix (e.g., `Marvin-1.2.2`), so remove it (e.g., make it `Marvin`).
-
-Finally, it is possible that Maven will fail to retrieve some of the project's dependencies due to a problem with SSL certificates. If that happens, please read [the README file at Marvin's repository](https://github.com/dwws-ufes/Marvin#maven-primefaces-and-ssl-certificates) to learn how to solve it.
 
 
 
