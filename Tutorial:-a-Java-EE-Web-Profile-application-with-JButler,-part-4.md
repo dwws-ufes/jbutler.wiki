@@ -1,8 +1,21 @@
-In this step we develop a simple CRUD (Create, Retrieve, Update and Delete) functionality in the [Marvin](https://github.com/dwws-ufes/Marvin) project using [JButler](https://github.com/dwws-ufes/jbutler)'s CRUD mini-framework.
+In this step we develop a simple CRUD (Create, Retrieve, Update and Delete) functionality in the [Marvin](https://github.com/dwws-ufes/Marvin) project using [JButler](https://github.com/dwws-ufes/jbutler)'s CRUD mini-framework. The feature to be developed is the _Manage Academics_ use case, which allows the administrator to create, retrieve, update and delete academics from the system.
 
-The feature will be developed following the architecture described in [[the previous step of this tutorial|Tutorial: a Java EE Web Profile application with JButler, part 3]]. As before, we describe each layer of the architecture separately, but this time we begin with the data access and move towards the presentation.
+The feature will be developed following the architecture described in [[the previous step of this tutorial|Tutorial: a Java EE Web Profile application with JButler, part 3]]. Before we begin, however, it's important to explain how JButler is dependant on the previously described architecture. If you want to have less trouble, you should follow these guidelines:
 
-The feature to be developed is the _Manage Academics_ use case, which allows the administrator to create, retrieve, update and delete academics from the system.
+1. Your packages should follow this naming convention: `(organization).(system).(subsystem).(module)`. For instance, `br.ufes.inf.nemo.marvin.core.controller` refers to the controller's module of the _core_ subsystem of _marvin_, from the organization [nemo.inf.ufes.br](http://nemo.inf.ufes.br/);
+2. Your controller modules should be called `controller` (e.g. `br.ufes.inf.nemo.marvin.core.controller`, `br.ufes.inf.nemo.marvin.research.controller`, etc.);
+3. Your controller classes' names should end with `Controller` (e.g., `ManageAcademicsController`, `ManageCoursesController`, etc.);
+4. Web pages for CRUD features should be called exactly _list.xhtml_ and _form.xhtml_ and be placed in a standard directory structure following this convention: _(module)/(controller-base-name)_, where `(controller-base-name)` is the name of the controller class, without the `Controller` suffix and with first letter lower case. For instance, the web pages (_list.xhtml_ and _form.xhtml_) for `br.ufes.inf.nemo.marvin.core.controller.ManageAcademicsController` should be in _WebContent/core/manageAcademics/_, whereas those of `br.ufes.inf.nemo.marvin.sae.controller.ManageSeminarsController` should be in _WebContent/sae/manageSeminars_;
+5. Your i18n resource bundle should be registered in _WebContent/WEB-INF/faces-config.xml_ under a name following this convention: `msgs(Subsystem)`, where `(Subsystem)` is the name of the subsystem with the first letter capitalized. For instance, `msgsCore` is the bundle name for the _core_ subsystem and `msgsResearch` is the bundle name for the _research_ subsystem;
+6. Keys in your i18n resource bundle should be prefixed with `(controller-base-name)` (as above with the folder for the web pages). For instance, i18n messages for `ManageAcademicsController` should be prefixed with `manageAcademics.`, whereas those of `ManageSeminarsController` should be prefixed with `manageSeminars.`.
+
+If you *don't* want to observe so many rules, you will have to override some methods in your controller classes, as they expect things to follow the above rules. This is what you need to override (you can do it for each controller or create a new superclass with your own conventions):
+
+* `JSFController::getBundleName()`: determines the name of the i18n resource bundle, based on rules #1, #2 and #5;
+* `JSFController::getBundlePrefix()`: determines the prefix for the keys in the i18n resource bundle, based on rules #3 and #6;
+* `ListingController::getViewPath()`: determines the folder in which the _list.xhtml_ and _form.xhtml_ Web pages can be found, based on rules #1, #2 and #4 (unfortunately, the names of the Web pages cannot be customized yet -- this is in our TO-DO list).
+
+That being said, let's begin. As before, we describe each layer of the architecture separately, but this time we begin with the data access and move towards the presentation.
 
 
 ## The data access tier

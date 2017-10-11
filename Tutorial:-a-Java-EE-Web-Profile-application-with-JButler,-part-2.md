@@ -106,7 +106,7 @@ To make sure everything is in order before we actually start developing the appl
 
 3. Open the MySQL Workbench tool and see that JPA has already created tables for some domain entities that already exist in the base project;
 
-4. Click on _Install System_ menu of _Marvin_, fill in your data as administrator and click on _Register admin_. Then fill in your university's acronym (e.g., `Ufes`) in the next screen and click _Save configuration_;
+4. Click on _Install System_ menu of _Marvin_, fill in your data as administrator and click on _Register admin_. Then fill in your university's acronym (e.g., `UFES`) in the next screen and click _Save configuration_;
 
 5. You can now log in (at the left-hand side menu) and log out (at the top-right menu that shows if you click your own name).
 
