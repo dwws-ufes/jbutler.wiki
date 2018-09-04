@@ -60,7 +60,7 @@ The project should have no errors at this point. However, we need to make some a
 
 7. If there are still problems with the JSF facet of the project, in the _Project Explorer_, right-click the _oldenburg_ project and select _Properties_. In the _Project Facets_ page, uncheck _JavaServer Faces_, click _Apply_, check it back;
 
-8. Before you click _Apply_ again, click on _Further configuration available..._. Under _JSF Implementation Library_, select _Library Provided by Target Runtime_. Under _URL Mapping Patterns_, make sure `*.faces` is showing. Click _OK_, then _Apply and Close_.
+8. Before you click _Apply_ again, click on _Further configuration available..._. Under _JSF Implementation Library_, select _Library Provided by Target Runtime_. Under _URL Mapping Patterns_, make sure `*.xhtml` is showing. Click _OK_, then _Apply and Close_.
 
 You can now test your Web application. Open `Deployed Resources/webapp/index.jsp`, add `<%= new java.util.Date() %>` inside the `<body></body>` of the page, then save, deploy and test. If you don't know how to do this, here it is:
 
@@ -69,3 +69,5 @@ You can now test your Web application. Open `Deployed Resources/webapp/index.jsp
 3. Using the _Add_ button, select and move _oldenburg_ from the left (_Available_) to the right (_Configured_);
 4. Click _Finish_, then right-click _WildFly 13_ again and click on _Start_;
 5. Open http://localhost:8080/oldenburg/ in your favorite Web browser.
+
+[Next: apply a ready-to-use layout](Tutorial02)
