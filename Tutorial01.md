@@ -34,7 +34,7 @@ The project should have no errors at this point. However, we need to make some a
     </plugins>
     ```
 
-2. Save `pom.xml`, right-click the _oldenburg_ project, click on _Maven > Update Project..._, then _OK_;
+2. Save `pom.xml`, right-click the _oldenburg_ project, select _Maven > Update Project..._, then click _OK_;
 
 3. Open `Deployed Resources/webapp/WEB-INF/web.xml` and replace its contents to the following (this updates the Web application configuration to version 4.0):
 
@@ -65,9 +65,9 @@ The project should have no errors at this point. However, we need to make some a
 You can now test your Web application. Open `Deployed Resources/webapp/index.jsp`, add `<%= new java.util.Date() %>` inside the `<body></body>` of the page, then save, deploy and test. If you don't know how to do this, here it is:
 
 1. Open the _Servers_ view;
-2. Right-click _WildFly 13_, then click on _Add and Remove..._;
+2. Right-click _WildFly 13_ and select _Add and Remove..._;
 3. Using the _Add_ button, select and move _oldenburg_ from the left (_Available_) to the right (_Configured_);
-4. Click _Finish_, then right-click _WildFly 13_ again and click on _Start_;
+4. Click _Finish_, then right-click _WildFly 13_ again and select _Start_;
 5. Open http://localhost:8080/oldenburg/ in your favorite Web browser.
 
 [Next: apply a ready-to-use layout](Tutorial02)
