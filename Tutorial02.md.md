@@ -1,3 +1,0 @@
-## JButler Tutorial, Part 02: apply a ready-to-use layout
-
-Work in progress...

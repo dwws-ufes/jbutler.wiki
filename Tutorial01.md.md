@@ -1,3 +1,0 @@
-## JButler Tutorial, Part 01: create a new Web project
-
-Work in progress...
