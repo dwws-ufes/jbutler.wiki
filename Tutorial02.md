@@ -14,7 +14,9 @@ Here's how we can use it:
     </dependency>
     ```
 
-2. Open `Deployed Resources/webapp/WEB-INF/web.xml` and add the following under the `<web-app></web-app>` tag (this adds a default welcome file and some useful configuration that will be explained later):
+2. Save `pom.xml` and check that the dependencies have been included in `Java Resources/Libraries/Maven Dependencies`;
+
+3. Open `Deployed Resources/webapp/WEB-INF/web.xml` and add the following under the `<web-app></web-app>` tag (this adds a default welcome file and some useful configuration that will be explained later):
 
     ```xml
     <welcome-file-list>
@@ -57,7 +59,7 @@ Here's how we can use it:
 	</session-config>
     ```
 
-3. Based on the [Admin Faces documentation](https://adminfaces.github.io/site/docs/latest/#application_template), create the template file `Deployed Resources/webapp/WEB-INF/templates/template.xhtml`:
+4. Based on the [Admin Faces documentation](https://adminfaces.github.io/site/docs/latest/#application_template), create the template file `Deployed Resources/webapp/WEB-INF/templates/template.xhtml`:
 
     ```html
     <?xml version="1.0" encoding="UTF-8"?>
@@ -104,7 +106,7 @@ Here's how we can use it:
     </ui:composition>
     ```
 
-4. Then the home page `Deployed Resources/webapp/index.xhtml`:
+5. Then the home page `Deployed Resources/webapp/index.xhtml`:
 
     ```html
     <?xml version="1.0" encoding="UTF-8"?>
@@ -134,14 +136,14 @@ Here's how we can use it:
     </ui:composition>
     ```
 
-5. Finally, under `Java Resources/src/main/resources/`, create an empty file called `admin-config.properties`. It's the [configuration file for Admin Faces](https://adminfaces.github.io/site/docs/latest/#configuration) and it's required for it to work.
+6. Finally, under `Java Resources/src/main/resources/`, create an empty file called `admin-config.properties`. It's the [configuration file for Admin Faces](https://adminfaces.github.io/site/docs/latest/#configuration) and it's required for it to work.
 
 Deploy the Web application again and check out your home page with a responsive layout (try resizing the browser window!).
 
 
 ### The web.xml configuration explained
 
-Step 2 above included many context parameters in the `web.xml` file in order to configure our Web application. If you're interested, here's what they mean:
+The steps above included many context parameters and a filter in the `web.xml` file in order to configure our Web application. If you're interested, here's what they mean/do:
 
 * `primefaces.FONT_AWESOME = true`: this activates the usage of [Font Awesome](https://fontawesome.com/) by [PrimeFaces](https://www.primefaces.org/#primefaces), so we can place icons on buttons, links, menus, etc.;
 

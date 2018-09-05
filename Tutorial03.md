@@ -74,7 +74,7 @@ Here are the steps (which will be explained later):
     javax.faces.validator.LongRangeValidator.TYPE = Value is not of the correct type
     ```
 
-4. In that same package, create the `messages.properties` file with the following contents:
+4. In that same package, create the `messages.properties` file with the following contents (most of it is for JButler later, only the last few items will be used in this part):
 
     ```properties
     ##
@@ -234,3 +234,7 @@ In Java EE, with JSF, resource bundles are registered in the `faces-config.xml` 
 Then, at any Web page, we can use Expression Language to refer to text that should be extracted from that resource bundle, e.g.: `<h:outputText value="#{msgs['title.home']}" />`. In this example, JSF will request the resource bundle associated with the `msgs` name for the default locale and search for the key `title.home` inside the `.properties` file, rendering in the page the contents associated with that key.
 
 If we want to translate our Web application, we just need to provide another copy of each `.properties` file with the appropriate suffix for language and country, then change the default locale of the application. It's also possible to change the locale only for a specific user, so each visitor of the website could ask for the UI in their own language. We could also detect the preferred language from the user's OS locale configuration. All of this is left as exercises for the interested reader...
+
+Finally, JSF also outputs many different messages as result of conversion or validation (mostly errors during these processes). If we don't do anything, it will fetch the default messages from its own implementation and all of them will be in English, independently of the locale of the system. If we want to internationalize them as well, we need to provide the `<message-bundle>br.ufes.informatica.oldenburg.faces</message-bundle>` configuration pointing to a resource bundle and then we can provide translations for it.
+
+[Next: implement a simple CRUD feature](Tutorial04)

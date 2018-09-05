@@ -1,5 +1,5 @@
 ---
-This tutorial is deprecated. Please follow [the new tutorial](Tutorial01.md).
+This tutorial is deprecated. Please follow [the new tutorial](https://github.com/dwws-ufes/jbutler/wiki/Tutorial00).
 ---
 
 Welcome to the tutorial "a Java EE Web Profile application with [JButler](https://github.com/dwws-ufes/jbutler)". In this tutorial, we start from scratch and give step-by-step instructions on how to use many of the features present in  [JButler](https://github.com/dwws-ufes/jbutler).
