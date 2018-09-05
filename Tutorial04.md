@@ -106,7 +106,7 @@ If you *don't* want to observe so many rules, you will have to override some met
 * `JSFController::getBundleName()`: determines the name of the i18n resource bundle, based on rules #1, #2 and #5;
 * `JSFController::getBundlePrefix()`: determines the prefix for the keys in the i18n resource bundle, based on rules #3 and #6;
 * `ListingController::getViewPath()`: determines the folder in which the _list.xhtml_ and _form.xhtml_ Web pages can be found, based on rules #1, #2 and #4;
-* `ListingController::getViewPath()`: determines the name of the listing (index) Web page, as per rule #4.
+* `ListingController::getListingPageName()`: determines the name of the listing (index) Web page, as per rule #4.
 * `CrudController::getFormPageName()`: determines the name of the form Web page, as per rule #4.
 
 
@@ -501,3 +501,4 @@ Finally, redeploy the application, click on the new menu item for the CRUD featu
 
 ### How does it work?
 
+Work in progress...
