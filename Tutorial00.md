@@ -8,14 +8,14 @@ The running example for this tutorial is [Oldenburg](https://github.com/dwws-ufe
 
 The following tools and versions were used in this tutorial (newer versions of these tools might also work the same way):
 
-* Java SE Development Kit 9 ([download](http://www.oracle.com/technetwork/java/javase/downloads/));
-* Eclipse IDE for Java EE Developers, codename Photon (version 4.8) ([download](http://www.eclipse.org/downloads/));
-* WildFly 13 ([download](http://wildfly.org/downloads/));
+* Oracle Java Development Kit 11 ([download](http://www.oracle.com/technetwork/java/javase/downloads/));
+* Eclipse IDE for Java EE Developers, version 2019-06 ([download](http://www.eclipse.org/downloads/));
+* WildFly 17 ([download](http://wildfly.org/downloads/));
 * MySQL Community Server 8.0 ([download](http://dev.mysql.com/downloads/mysql/));
 * MySQL Workbench 8.0 ([download](http://dev.mysql.com/downloads/tools/workbench/));
 * MySQL Connector/J JDBC Driver 8.0 ([download](http://dev.mysql.com/downloads/connector/j/)).
 
-Installation instructions vary according to operating system (Linux, MacOS or Windows), therefore we have not included detailed, step-by-step instructions on how to install these tools. In general, for Eclipse and WildFly it's enough to unpack them somewhere in your hard drive. We'll refer to the folder where you unpacked these tools as `$ECLIPSE_HOME` and `$WILDFLY_HOME`, respectively. The JDK and the MySQL server and workbench can be installed using an install wizard downloaded from their website or through your system's package manager (e.g.: `apt-get` in [Ubuntu Linux](http://www.ubuntulinux.com) or any other [Debian](http://www.debian.org)-based distributions). Finally, the Connector/J driver will be used during WildFly's configuration.
+Installation instructions vary according to operating system (Linux, MacOS or Windows), therefore we have not included detailed, step-by-step instructions on how to install these tools. Recently, Eclipse started providing an installer with a step-by-step process, in which you should choose _Eclipse IDE for Enterprise Java Developers_. For WildFly it's enough to unpack them somewhere in your hard drive. We'll refer to the folder where Eclipse was installed and you unpacked WildFly as `$ECLIPSE_HOME` and `$WILDFLY_HOME`, respectively. The JDK and the MySQL server and workbench can be installed using an install wizard downloaded from their website or through your system's package manager (e.g.: `apt-get` in [Ubuntu Linux](http://www.ubuntulinux.com) or any other [Debian](http://www.debian.org)-based distributions). Finally, the Connector/J driver will be used during WildFly's configuration.
 
 
 ### Set-up Eclipse to work with WildFly
@@ -23,18 +23,18 @@ Installation instructions vary according to operating system (Linux, MacOS or Wi
 To deploy our application in WildFly during development more easily, it's recommended to integrate the IDE Eclipse with the application server WildFly. This is done with some tools provided by JBoss/Red Hat, which can now be installed in a more straightforward way in the latest Eclipse version:
 
 1. Open Eclipse;
-2. Open the _Servers_ view (if not visible, use the _Window_ > _Show View_ menu);
-3. Click on the _"No servers are available. Click this link to create a new server..."_ link, which is shown when the _Servers_ view is empty. Alternatively, right-click the blank space at the _Servers_ view and select _New_ > _Server_;
-4. Open the _Red Hat JBoss Middleware_ folder and select _JBoss AS, Wildfly, & EAP Server Tools_;
-5. Click _Next_, wait for the download, accept the license terms, click _Finish_ and restart Eclipse;
-6. Repeat steps 2 and 3 to open the _New Server_ dialog again;
-7. This time, open the _JBoss Community_ folder and select _WildFly 13_. Click _Next_ twice;
-8. Fill in the server's directory (`$WILDFLY_HOME`) and click _Finish_.
+2. Click at the menu _Help > Eclipse Marketplace..._;
+3. In the _Find:_ field, type `JBoss` and click _Go_;
+4. Locate _JBoss Tools 4.12.0.Final_ (or a more recent version) and click _Install_, then _Confirm >_, select _I accept the terms of the license agreements_ and click _Finish_. Wait for installation and restart Eclipse afterwards;
+5. Open the _Servers_ view (if not visible, use the _Window_ > _Show View_ menu);
+6. Click on the _"No servers are available. Click this link to create a new server..."_ link, which is shown when the _Servers_ view is empty. Alternatively, right-click the blank space at the _Servers_ view and select _New_ > _Server_;
+7. Under _JBoss Community_ folder, select _WildFly 17_. Click _Next_ twice;
+8. Fill in the server's directory (pointing it to `$WILDFLY_HOME`, whatever that is in your system) and click _Finish_.
 
 At the end of the wizard, the WildFly server should be at the _Servers_ view. Right-clicking on it allows you to start, stop, restart the server. Try starting the server and if everything is OK you should see as the last message in the _Console_ view something like shown below. Then open http://localhost:8080/ and you should see WildFly's welcome page.
 
 ```
-WildFly Full 13.0.0.Final (WildFly Core 5.0.0.Final) started in 4715ms - Started 309 of 530 services (311 services are lazy, passive or on-demand)
+09:56:49,463 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: WildFly Full 17.0.1.Final (WildFly Core 9.0.2.Final) started in 5741ms - Started 314 of 576 services (369 services are lazy, passive or on-demand)
 ```
 
 
@@ -44,7 +44,7 @@ WildFly comes with an [H2 Database](http://www.h2database.com) driver configured
 
 1. In the folder `$WILDFLY_HOME/modules`, create the following directory structure: `com/mysql/main` (we are using `/` to separate sub-directories; Windows users should replace it with `\`);
 
-2. Unpack the MySQL Connector/J JDBC Driver you downloaded earlier and copy the file `mysql-connector-java-8.0.12.jar` to the newly created folder `$WILDFLY_HOME/modules/com/mysql/main`. If you downloaded a different version of Connector/J, adjust the name accordingly;
+2. Unpack the MySQL Connector/J JDBC Driver you downloaded earlier and copy the file `mysql-connector-java-8.0.17.jar` to the newly created folder `$WILDFLY_HOME/modules/com/mysql/main`. If you downloaded a different version of Connector/J, adjust the name accordingly;
 
 3. Still at `$WILDFLY_HOME/modules/com/mysql/main`, create a file named `module.xml` with the following contents (again if you downloaded a different version of Connector/J, adjust the name accordingly):
 	
@@ -52,7 +52,7 @@ WildFly comes with an [H2 Database](http://www.h2database.com) driver configured
 	<?xml version="1.0" encoding="UTF-8"?>
 	<module xmlns="urn:jboss:module:1.1" name="com.mysql">
 		<resources>
-			<resource-root path="mysql-connector-java-8.0.12.jar"/>
+			<resource-root path="mysql-connector-java-8.0.17.jar"/>
 		</resources>
 		<dependencies>
 			<module name="javax.api"/>
@@ -60,11 +60,11 @@ WildFly comes with an [H2 Database](http://www.h2database.com) driver configured
 	</module>
 	```
 	
-4. Now open the file `$WILDFLY_HOME/standalone/configuration/standalone.xml` and look for the tag `<subsystem xmlns="urn:jboss:domain:datasources:5.0">`. Inside this tag, locate `<datasources>` and then `<drivers>`. You should find the H2 Database driver configuration there. Next to it, add the configuration for MySQL Connector/J, as following:
+4. In Eclipse's _Servers_ view, make sure WildFly is not running, then look for _WildFly 17/Filesets/Configuration File/standalone.xml_ and open this file. Using the _Source_ tab, look for the tag `<subsystem xmlns="urn:jboss:domain:datasources:5.0">`. Inside this tag, locate `<datasources>` and then `<drivers>`. You should find the H2 Database driver configuration there. Next to it, add the configuration for MySQL Connector/J, as following:
 
 	```xml
 	<driver name="mysql" module="com.mysql">
-    	<driver-class>com.mysql.cj.jdbc.Driver</driver-class>
+		<driver-class>com.mysql.cj.jdbc.Driver</driver-class>
 	</driver>
 	```
 
@@ -102,7 +102,7 @@ You can now close MySQL Workbench.
 
 While we could configure JPA to connect to the database we have just created in a configuration file in our project, creating a datasource for it in WildFly allows us to use JTA (Java Transaction API), another standard from Java EE, which provides us with automatic transaction management.
 
-To create a JTA datasource for _Oldenburg_ in WildFly, open the file `$WILDFLY_HOME/standalone/configuration/standalone.xml` and look for the tag `<subsystem xmlns="urn:jboss:domain:datasources:5.0">`. Inside this tag, there is a `<datasources>` tag which holds the configuration for the `java:jboss/datasources/ExampleDS` datasource that WildFly comes with. Next to it, add a datasource for the `oldenburg` database in MySQL:
+To create a JTA datasource for _Oldenburg_ in WildFly, again open the _standalone.xml_ file and look for the tag `<subsystem xmlns="urn:jboss:domain:datasources:5.0">`. Inside this tag, there is a `<datasources>` tag which holds the configuration for the `java:jboss/datasources/ExampleDS` datasource that WildFly comes with. Next to it, add a datasource for the `oldenburg` database in MySQL:
 
 ```xml
 <datasource jta="true" jndi-name="java:jboss/datasources/Oldenburg" pool-name="OldenburgPool" enabled="true" use-java-context="true">
@@ -120,13 +120,13 @@ To create a JTA datasource for _Oldenburg_ in WildFly, open the file `$WILDFLY_H
 It's a good idea, at this point, to test if the MySQL driver and the data source were properly configured in WildFly. To do this, start the server from within Eclipse's _Servers_ view and verify that the console outputs no errors or exceptions. Instead, you should see messages similar to these (`...` indicates other messages in between):
 
 ```
-INFO  [org.jboss.modules] (main) JBoss Modules version 1.8.5.Final
+INFO  [org.jboss.modules] (main) JBoss Modules version 1.8.6.Final
 ...
-INFO  [org.jboss.as.connector.deployers.jdbc] (MSC service thread 1-3) WFLYJCA0018: Started Driver service with driver-name = mysql
+INFO  [org.jboss.as.connector.deployers.jdbc] (MSC service thread 1-4) WFLYJCA0018: Started Driver service with driver-name = mysql
 ...
 INFO  [org.jboss.as.connector.subsystems.datasources] (MSC service thread 1-6) WFLYJCA0001: Bound data source [java:jboss/datasources/Oldenburg]
 ...
-INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: WildFly Full 13.0.0.Final (WildFly Core 5.0.0.Final) started in 5106ms - Started 309 of 530 services (311 services are lazy, passive or on-demand)
+INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: WildFly Full 14.0.1.Final (WildFly Core 6.0.2.Final) started in 8180ms - Started 314 of 535 services (322 services are lazy, passive or on-demand)
 ```
 
 [Next: create a new Web project](Tutorial01)
