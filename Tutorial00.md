@@ -8,7 +8,7 @@ The running example for this tutorial is [Oldenburg](https://github.com/dwws-ufe
 
 The following tools and versions were used in this tutorial (newer versions of these tools might also work the same way):
 
-* Oracle Java Development Kit 11 ([download](http://www.oracle.com/technetwork/java/javase/downloads/));
+* Java Development Kit 11 ([you can download from Oracle](http://www.oracle.com/technetwork/java/javase/downloads/), but beware of [Oracle's Java 11 trap](https://blog.joda.org/2018/09/do-not-fall-into-oracles-java-11-trap.html));
 * Eclipse IDE for Java EE Developers, version 2019-06 ([download](http://www.eclipse.org/downloads/));
 * WildFly 17 ([download](http://wildfly.org/downloads/));
 * MySQL Community Server 8.0 ([download](http://dev.mysql.com/downloads/mysql/));

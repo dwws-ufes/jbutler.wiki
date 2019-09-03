@@ -4,74 +4,80 @@ We are getting closer to JButler, I promise! There's one more thing to do before
 
 Here are the steps (which will be explained later):
 
-1. For some reason, the new Maven project in Eclipse doesn't come with the `src/main/java` folder, which is the folder in which we will create our Java source code. Create the `java` folder under `src/main/` and you'll see that it will automatically appear under `Java Resources/` as well;
+1. For some reason, the new Maven project in Eclipse doesn't come with the `src/main/java` folder, which is the folder in which we will create our Java source code. If you haven't done it before, create the `java` folder under `src/main/` and you'll see that it will automatically appear under `Java Resources/` as well;
 
 2. Right-click `Java Resources/src/main/java` and select _New > Package_, then create package `br.ufes.informatica.oldenburg`;
 
-3. Right-click the `br.ufes.informatica.oldenburg` package under `Java Resources/src/main/java` and select _New > Other..._. Choose _General > File_ from the list and click _Next_. Create a file called `faces.properties` with the following contents:
+3. Right-click the `br.ufes.informatica.oldenburg` package under `Java Resources/src/main/java` and select _New > Other..._. Choose _General > File_ from the list and click _Next_. Create a file called `faces.properties` with the following contents (based on [the JSF 2.3 specification](https://download.oracle.com/otn-pub/jcp/jsf-2_3-final-eval-spec/JSF_2.3.pdf), section 2.5.2.4):
 
     ```properties
     ##
-    ## Standard localized error and informational messages from the JSF 2.0 specification 
+    ## Standard localized error and informational messages from the JSF 2.3 specification 
     ## Language: American English
     ##
-
-    javax.faces.component.UIInput.CONVERSION = Could not convert this value
-    javax.faces.component.UIInput.REQUIRED = This field is mandatory
-    javax.faces.component.UIInput.UPDATE = An error occurred when processing your submitted information
-    javax.faces.component.UISelectOne.INVALID = Value is not valid
-    javax.faces.component.UISelectMany.INVALID = Value is not valid
-    javax.faces.converter.BigDecimalConverter.DECIMAL = ''{0}'' must be a signed decimal number.
-    javax.faces.converter.BigDecimalConverter.DECIMAL_detail = ''{0}'' must be a signed decimal number consisting of zero or more digits, that may be followed by a decimal point and fraction. Example: {1}
-    javax.faces.converter.BigIntegerConverter.BIGINTEGER = ''{0}'' must be a number consisting of one or more digits.
-    javax.faces.converter.BigIntegerConverter.BIGINTEGER_detail = ''{0}'' must be a number consisting of one or more digits. Example: {1}
-    javax.faces.converter.BooleanConverter.BOOLEAN = ''{0}'' must be 'true' or 'false'.
-    javax.faces.converter.BooleanConverter.BOOLEAN_detail = ''{0}'' must be 'true' or 'false'. Any value other than 'true' will evaluate to 'false'.
-    javax.faces.converter.ByteConverter.BYTE = ''{0}'' must be a number between 0 and 255.
-    javax.faces.converter.ByteConverter.BYTE_detail = ''{0}'' must be a number between 0 and 255. Example: {1}
-    javax.faces.converter.CharacterConverter.CHARACTER = ''{0}'' must be a valid character.
-    javax.faces.converter.CharacterConverter.CHARACTER_detail = ''{0}'' must be a valid ASCII character.
-    javax.faces.converter.DateTimeConverter.DATE = ''{0}'' could not be understood as a date.
-    javax.faces.converter.DateTimeConverter.DATE_detail = ''{0}'' could not be understood as a date. Example: {1}
-    javax.faces.converter.DateTimeConverter.TIME = ''{0}'' could not be understood as a time.
-    javax.faces.converter.DateTimeConverter.TIME_detail = ''{0}'' could not be understood as a time. Example: {1}
-    javax.faces.converter.DateTimeConverter.DATETIME = ''{0}'' could not be understood as a date and time.
-    javax.faces.converter.DateTimeConverter.DATETIME_detail = ''{0}'' could not be understood as a date and time. Example: {1}
-    javax.faces.converter.DateTimeConverter.PATTERN_TYPE = A 'pattern' or 'type' attribute must be specified to convert the value ''{0}''.
-    javax.faces.converter.DoubleConverter.DOUBLE = ''{0}'' must be a number consisting of one or more digits.
-    javax.faces.converter.DoubleConverter.DOUBLE_detail = ''{0}'' must be a number between 4.9E-324 and 1.7976931348623157E308 Example: {1}
-    javax.faces.converter.EnumConverter.ENUM = ''{0}'' must be convertible to an enum.
-    javax.faces.converter.EnumConverter.ENUM_detail = ''{0}'' must be convertible to an enum from the enum that contains the constant ''{1}''.
-    javax.faces.converter.EnumConverter.ENUM_NO_CLASS = ''{0}'' must be convertible to an enum from the enum, but no enum class provided.
-    javax.faces.converter.EnumConverter.ENUM_NO_CLASS_detail = ''{0}'' must be convertible to an enum from the enum, but no enum class provided.
-    javax.faces.converter.FloatConverter.FLOAT = ''{0}'' must be a number consisting of one or more digits.
-    javax.faces.converter.FloatConverter.FLOAT_detail = ''{0}'' must be a number between 1.4E-45 and 3.4028235E38 Example: {1}
-    javax.faces.converter.IntegerConverter.INTEGER = ''{0}'' must be a number consisting of one or more digits.
-    javax.faces.converter.IntegerConverter.INTEGER_detail = ''{0}'' must be a number between -2147483648 and 2147483647 Example: {1}
-    javax.faces.converter.LongConverter.LONG = ''{0}'' must be a number consisting of one or more digits.
-    javax.faces.converter.LongConverter.LONG_detail = ''{0}'' must be a number between -9223372036854775808 to 9223372036854775807 Example: {1}
-    javax.faces.converter.NumberConverter.CURRENCY = ''{0}'' could not be understood as a currency value.
-    javax.faces.converter.NumberConverter.CURRENCY_detail = ''{0}'' could not be understood as a currency value. Example: {1}
-    javax.faces.converter.NumberConverter.PERCENT = ''{0}'' could not be understood as a percentage.
-    javax.faces.converter.NumberConverter.PERCENT_detail = ''{0}'' could not be understood as a percentage. Example: {1}
-    javax.faces.converter.NumberConverter.NUMBER = ''{0}'' is not a number.
-    javax.faces.converter.NumberConverter.NUMBER_detail = ''{0}'' is not a number. Example: {1}
-    javax.faces.converter.NumberConverter.PATTERN = ''{0}'' is not a number pattern.
-    javax.faces.converter.NumberConverter.PATTERN_detail = ''{0}'' is not a number pattern. Example: {1}
-    javax.faces.converter.ShortConverter.SHORT = ''{0}'' must be a number consisting of one or more digits.
-    javax.faces.converter.ShortConverter.SHORT_detail = ''{0}'' must be a number between -32768 and 32767 Example: {1}
-    javax.faces.converter.STRING = Could not convert ''{0}'' to a string.
+    javax.faces.component.UIInput.CONVERSION = {0}: Conversion error occurred
+    javax.faces.component.UIInput.REQUIRED = {0}: Validation Error: Value is required
+    javax.faces.component.UIInput.UPDATE = {0}: An error occurred when processing your submitted information
+    javax.faces.component.UISelectOne.INVALID = {0}: Validation Error: Value is not valid
+    javax.faces.component.UISelectMany.INVALID = {0}: Validation Error: Value is not valid
+    javax.faces.converter.BigDecimalConverter.DECIMAL={2}: ''{0}'' must be a signed decimal number.
+    javax.faces.converter.BigDecimalConverter.DECIMAL_detail={2}: ''{0}'' must be a signed decimal number consisting of zero or more digits, that may be followed by a decimal point and fraction. Example: {1}
+    javax.faces.converter.BigIntegerConverter.BIGINTEGER={2}: ''{0}'' must be a number consisting of one or more digits.
+    javax.faces.converter.BigIntegerConverter.BIGINTEGER_detail={2}: ''{0}'' must be a number consisting of one or more digits. Example: {1}
+    javax.faces.converter.BooleanConverter.BOOLEAN={1}: ''{0}'' must be 'true' or 'false'.
+    javax.faces.converter.BooleanConverter.BOOLEAN_detail={1}: ''{0}'' must be 'true' or 'false'. Any value other than
+    'true' will evaluate to 'false'.
+    javax.faces.converter.ByteConverter.BYTE={2}: ''{0}'' must be a number between -128 and 127.
+    javax.faces.converter.ByteConverter.BYTE_detail={2}: ''{0}'' must be a number between -128 and 127. Example:
+    {1}
+    javax.faces.converter.CharacterConverter.CHARACTER={1}: ''{0}'' must be a valid character.
+    javax.faces.converter.CharacterConverter.CHARACTER_detail={1}: ''{0}'' must be a valid ASCII character.
+    javax.faces.converter.DateTimeConverter.DATE={2}: ''{0}'' could not be understood as a date.
+    javax.faces.converter.DateTimeConverter.DATE_detail={2}: ''{0}'' could not be understood as a date. Example: {1}
+    javax.faces.converter.DateTimeConverter.TIME={2}: ''{0}'' could not be understood as a time.
+    javax.faces.converter.DateTimeConverter.TIME_detail={2}: ''{0}'' could not be understood as a time. Example: {1}
+    javax.faces.converter.DateTimeConverter.DATETIME={2}: ''{0}'' could not be understood as a date and time.
+    javax.faces.converter.DateTimeConverter.DATETIME_detail={2}: ''{0}'' could not be understood as a date and time. Example: {1}
+    javax.faces.converter.DateTimeConverter.PATTERN_TYPE={1}: A 'pattern' or 'type' attribute must be specified to convert the value ''{0}''.
+    javax.faces.converter.DoubleConverter.DOUBLE={2}: ''{0}'' must be a number consisting of one or more digits.
+    javax.faces.converter.DoubleConverter.DOUBLE_detail={2}: ''{0}'' must be a number between 4.9E-324 and
+    1.7976931348623157E308 Example: {1}
+    javax.faces.converter.EnumConverter.ENUM={2}: ''{0}'' must be convertible to an enum.
+    javax.faces.converter.EnumConverter.ENUM_detail={2}: ''{0}'' must be convertible to an enum from the enum that contains the constant ''{1}''.
+    javax.faces.converter.EnumConverter.ENUM_NO_CLASS={1}: ''{0}'' must be convertible to an enum from the enum, but no enum class provided.
+    javax.faces.converter.EnumConverter.ENUM_NO_CLASS_detail={1}: ''{0}'' must be convertible to an enum from the enum, but no enum class provided.
+    javax.faces.converter.FloatConverter.FLOAT={2}: ''{0}'' must be a number consisting of one or more digits.
+    javax.faces.converter.FloatConverter.FLOAT_detail={2}: ''{0}'' must be a number between 1.4E-45 and
+    3.4028235E38 Example: {1}
+    javax.faces.converter.IntegerConverter.INTEGER={2}: ''{0}'' must be a number consisting of one or more digits.
+    javax.faces.converter.IntegerConverter.INTEGER_detail={2}: ''{0}'' must be a number between -2147483648 and 2147483647 Example: {1}
+    javax.faces.converter.LongConverter.LONG={2}: ''{0}'' must be a number consisting of one or more digits.
+    javax.faces.converter.LongConverter.LONG_detail={2}: ''{0}'' must be a number between -9223372036854775808 to
+    9223372036854775807 Example: {1}
+    javax.faces.converter.NumberConverter.CURRENCY={2}: ''{0}'' could not be understood as a currency value.
+    javax.faces.converter.NumberConverter.CURRENCY_detail={2}: ''{0}'' could not be understood as a currency value. Example: {1}
+    javax.faces.converter.NumberConverter.PERCENT={2}: ''{0}'' could not be understood as a percentage.
+    javax.faces.converter.NumberConverter.PERCENT_detail={2}: ''{0}'' could not be understood as a percentage.
+    Example: {1}
+    javax.faces.converter.NumberConverter.NUMBER={2}: ''{0}'' is not a number.
+    javax.faces.converter.NumberConverter.NUMBER_detail={2}: ''{0}'' is not a number. Example: {1}
+    javax.faces.converter.NumberConverter.PATTERN={2}: ''{0}'' is not a number pattern.
+    javax.faces.converter.NumberConverter.PATTERN_detail={2}: ''{0}'' is not a number pattern. Example: {1}
+    javax.faces.converter.ShortConverter.SHORT={2}: ''{0}'' must be a number consisting of one or more digits.
+    javax.faces.converter.ShortConverter.SHORT_detail={2}: ''{0}'' must be a number between -32768 and 32767 Example: {1}
+    javax.faces.converter.STRING={1}: Could not convert ''{0}'' to a string.
     javax.faces.validator.BeanValidator.MESSAGE = {0}
-    javax.faces.validator.DoubleRangeValidator.MAXIMUM = Value is greater than allowable maximum of ''{0}''
-    javax.faces.validator.DoubleRangeValidator.MINIMUM = Value is less than allowable minimum of ''{0}''
-    javax.faces.validator.DoubleRangeValidator.NOT_IN_RANGE = Specified attribute is not between the expected values of {0} and {1}.
-    javax.faces.validator.DoubleRangeValidator.TYPE = Value is not of the correct type
-    javax.faces.validator.LengthValidator.MAXIMUM = Value is greater than allowable maximum of ''{0}''
-    javax.faces.validator.LengthValidator.MINIMUM = Value is less than allowable minimum of ''{0}''
-    javax.faces.validator.LongRangeValidator.MAXIMUM = Value is greater than allowable maximum of ''{0}''
-    javax.faces.validator.LongRangeValidator.MINIMUM = Validation Error Value is less than allowable minimum of ''{0}''
-    javax.faces.validator.LongRangeValidator.NOT_IN_RANGE = Specified attribute is not between the expected values of {0} and {1}.
-    javax.faces.validator.LongRangeValidator.TYPE = Value is not of the correct type
+    javax.faces.validator.DoubleRangeValidator.MAXIMUM = {1}: Validation Error: Value is greater than allowable maximum of \u2018\u2019{0}\u2019\u2019
+    javax.faces.validator.DoubleRangeValidator.MINIMUM = {1}: Validation Error: Value is less than allowable minimum of \u2018\u2019{0}\u2019\u2019
+    javax.faces.validator.DoubleRangeValidator.NOT_IN_RANGE = {2}: Validation Error: Specified attribute is not between the expected values of {0} and {1}.
+    javax.faces.validator.DoubleRangeValidator.TYPE = {0}: Validation Error: Value is not of the correct type
+    javax.faces.validator.LengthValidator.MAXIMUM = {1}: Validation Error: Length is greater than allowable
+    maximum of \u2018\u2019{0}\u2019\u2019
+    javax.faces.validator.LengthValidator.MINIMUM = {1}: Validation Error: Length is less than allowable minimum of \u2018\u2019{0}\u2019\u2019
+    javax.faces.validator.LongRangeValidator.MAXIMUM = {1}: Validation Error: Value is greater than allowable maximum of \u2018\u2019{0}\u2019\u2019
+    javax.faces.validator.LongRangeValidator.MINIMUM = {1}: Validation Error Value is less than allowable minimum of \u2018\u2019{0}\u2019\u2019
+    javax.faces.validator.LongRangeValidator.NOT_IN_RANGE={2}: Validation Error: Specified attribute is not between the expected values of {0} and {1}.
+    javax.faces.validator.LongRangeValidator.TYPE = {0}: Validation Error: Value is not of the correct type
     ```
 
 4. In that same package, create the `messages.properties` file with the following contents (most of it is for JButler later, only the last few items will be used in this part):
@@ -152,10 +158,9 @@ Here are the steps (which will be explained later):
 
     # Global messages for the Web application.
     menu.home = Home
-    text.developedBy = Developed by
+    text.developedBy = Developed by <a href="http://www.inf.ufes.br/~vitorsouza/">Prof. Vítor E. Silva Souza</a> for <a href="http://informatica.ufes.br/">PPGI/UFES</a>
     text.home.about01 = This Web application allows professors teaching teaching Research Methodology courses to simulate a workshop in which the students will submit papers and perform peer review.
     text.home.about02 = The application is named after <a href="https://en.wikipedia.org/wiki/Henry_Oldenburg">Henry Oldenburg</a> which, according to Wikipedia, is the creator of scientific peer review.
-    text.for = for
     title.home = Home
     title.home.description = Welcome to Oldenburg, the Workshop Simulator.
     ```
@@ -196,8 +201,7 @@ Here are the steps (which will be explained later):
 
     ```html
 	<ui:define name="footer">
-        <h:outputText value="#{msgs['text.developedBy']} " /><a href="http://www.inf.ufes.br/~vitorsouza/">Prof. Vítor E. Silva Souza</a>
-		<h:outputText value=" #{msgs['text.for']} " /><a href="http://informatica.ufes.br/">PPGI/UFES</a>
+        <h:outputText value="#{msgs['text.developedBy']}" escape="false" />
 		<div class="pull-right hidden-xs" style="color: gray"><i>1.0.0</i></div>
 	</ui:define>
     ```
@@ -216,7 +220,7 @@ Here are the steps (which will be explained later):
 	<ui:define name="body">
 		<p><h:outputText value="#{msgs['text.home.about01']}" /></p>
 		
-		<p><h:outputText value="#{msgs['text.home.about02']}" /></p>
+		<p><h:outputText value="#{msgs['text.home.about02']}" escape="false" /></p>
 	</ui:define>
     ```
 

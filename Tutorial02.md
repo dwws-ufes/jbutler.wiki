@@ -10,7 +10,7 @@ Here's how we can use it:
     <dependency>
         <groupId>com.github.adminfaces</groupId>
         <artifactId>admin-template</artifactId>
-        <version>1.0.0-RC18</version>
+        <version>1.0.2</version>
     </dependency>
     ```
 
@@ -59,7 +59,7 @@ Here's how we can use it:
 	</session-config>
     ```
 
-4. Based on the [Admin Faces documentation](https://adminfaces.github.io/site/docs/latest/#application_template), create the template file `Deployed Resources/webapp/WEB-INF/templates/template.xhtml`:
+4. Based on the [Admin Faces documentation](https://adminfaces.github.io/docs/1.0.0/index.html#application_template), create the template file `Deployed Resources/webapp/WEB-INF/templates/template.xhtml`:
 
     ```html
     <?xml version="1.0" encoding="UTF-8"?>
@@ -136,7 +136,7 @@ Here's how we can use it:
     </ui:composition>
     ```
 
-6. Finally, under `Java Resources/src/main/resources/`, create an empty file called `admin-config.properties`. It's the [configuration file for Admin Faces](https://adminfaces.github.io/site/docs/latest/#configuration) and it's required for it to work.
+6. Finally, under `Java Resources/src/main/resources/`, create an empty file called `admin-config.properties`. It's the [configuration file for Admin Faces](https://adminfaces.github.io/docs/1.0.0/index.html#configuration) and it used to be required for it to work (didn't check this for the latest version of AdminFaces, but it's a good idea to have this file, in case you want to change any configuration). If you can't find the `Java Resources/src` folder, right-click on the `src/main` folder and create a _New > Folder_ called `resources`. Then right-click on the newly-created folder and select _Build Path > Use as source folder_. Go ahead and do the same for `src/main/java` if you want, as we will need that as well soon.
 
 Deploy the Web application again and check out your home page with a responsive layout (try resizing the browser window!).
 

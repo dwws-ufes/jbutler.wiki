@@ -82,7 +82,7 @@ To communicate with the database, we also need to set up JPA:
 
 The above configuration tells our application to use Hibernate (which is provided by WildFly) as the JPA implementation, to connect to the Oldenburg datasource we created in [the preamble of this tutorial](https://github.com/dwws-ufes/jbutler/wiki/Tutorial00) and to ask Hibernate to automatically generate the database schema for us. 
 
-Moreover, the `PersistentObjectSupport` class, [from JButler](https://github.com/dwws-ufes/jbutler/blob/master/jbutler-wp/src/br/ufes/inf/nemo/jbutler/ejb/persistence/PersistentObjectSupport.java) is explicitly included in the configuration due to a [bug](http://stackoverflow.com/questions/12045710/jpa-mappedsuperclass-in-separate-jar-in-eclipse) that makes Eclipse think that the entity classes from our project do not have an `@Id` attribute (a primary key), when they actually get it from this class. Explicitly including it in the `persistence.xml` file like this circumvents this problem.
+Moreover, the `PersistentObjectSupport` class, [from JButler](https://github.com/dwws-ufes/jbutler/blob/master/jbutler-wp/src/br/ufes/inf/nemo/jbutler/ejb/persistence/PersistentObjectSupport.java) is explicitly included in the configuration due to a [bug](http://stackoverflow.com/questions/12045710/jpa-mappedsuperclass-in-separate-jar-in-eclipse) that makes Eclipse think that the entity classes from our project do not have an `@Id` attribute (a primary key), when they actually get it from this class. Explicitly including it in the `persistence.xml` file like this circumvents this problem. Again, I didn't check if this bug has been fixed in the latest versions of the tools used in this tutorial, but it doesn't hurt to have this configuration.
 
 
 ### JButler's CRUD mini-framework guidelines
@@ -121,7 +121,7 @@ Finally, to the simple CRUD feature! Here are the steps (again, explanations fol
     - `br.ufes.informatica.oldenburg.core.persistence`;
     - `br.ufes.informatica.oldenburg.core.view`.
 
-2. Right-click the `br.ufes.informatica.oldenburg.core.domain` and select _New > Class_ to create the `Workshop` class, as follows:
+2. Right-click the `br.ufes.informatica.oldenburg.core.domain` package and select _New > Class_ to create the `Workshop` class, as follows:
 
 	```java
 	package br.ufes.informatica.oldenburg.core.domain;
@@ -202,7 +202,7 @@ Finally, to the simple CRUD feature! Here are the steps (again, explanations fol
 	}
 	```
 
-3. Right-click the `br.ufes.informatica.oldenburg.core.persistence` and select _New > Interface_ to create the `WorkshopDAO` interface, as follows:
+3. Right-click the `br.ufes.informatica.oldenburg.core.persistence` package and select _New > Interface_ to create the `WorkshopDAO` interface, as follows:
 
 	```java
 	package br.ufes.informatica.oldenburg.core.persistence;
@@ -218,7 +218,7 @@ Finally, to the simple CRUD feature! Here are the steps (again, explanations fol
 	}
 	```
 
-4. Right-click the `br.ufes.informatica.oldenburg.core.persistence` and select _New > Class_ to create the `WorkshopJPADAO` class, as follows:
+4. Right-click the `br.ufes.informatica.oldenburg.core.persistence` package and select _New > Class_ to create the `WorkshopJPADAO` class, as follows:
 
 	```java
 	package br.ufes.informatica.oldenburg.core.persistence;
@@ -245,7 +245,7 @@ Finally, to the simple CRUD feature! Here are the steps (again, explanations fol
 	}
 	```
 
-5. Right-click the `br.ufes.informatica.oldenburg.core.application` and select _New > Interface_ to create the `ManageWorkshopsService` interface, as follows:
+5. Right-click the `br.ufes.informatica.oldenburg.core.application` package and select _New > Interface_ to create the `ManageWorkshopsService` interface, as follows:
 
 	```java
 	package br.ufes.informatica.oldenburg.core.application;
@@ -261,7 +261,7 @@ Finally, to the simple CRUD feature! Here are the steps (again, explanations fol
 	}
 	```
 
-6. Right-click the `br.ufes.informatica.oldenburg.core.application` and select _New > Class_ to create the `ManageWorkshopsServiceBean` class, as follows:
+6. Right-click the `br.ufes.informatica.oldenburg.core.application` package and select _New > Class_ to create the `ManageWorkshopsServiceBean` class, as follows:
 
 	```java
 	package br.ufes.informatica.oldenburg.core.application;
@@ -276,7 +276,7 @@ Finally, to the simple CRUD feature! Here are the steps (again, explanations fol
 	import br.ufes.informatica.oldenburg.core.persistence.WorkshopDAO;
 
 	@Stateless @PermitAll
-	public class ManageWorkshopServiceBean extends CrudServiceBean<Workshop> implements ManageWorkshopsService {
+	public class ManageWorkshopsServiceBean extends CrudServiceBean<Workshop> implements ManageWorkshopsService {
 			private static final long serialVersionUID = 1L;
 			
 			@EJB
@@ -289,7 +289,7 @@ Finally, to the simple CRUD feature! Here are the steps (again, explanations fol
 	}
 	```
 
-7. Right-click the `br.ufes.informatica.oldenburg.core.controller` and select _New > Class_ to create the `ManageWorkshopsController` class, as follows:
+7. Right-click the `br.ufes.informatica.oldenburg.core.controller` package and select _New > Class_ to create the `ManageWorkshopsController` class, as follows:
 
 	```java
 	package br.ufes.informatica.oldenburg.core.controller;
