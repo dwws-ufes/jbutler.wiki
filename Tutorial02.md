@@ -4,14 +4,14 @@ Before we actually develop features in our Web application, we will apply a read
 
 Here's how we can use it:
 
-1. Open `pom.xml` and add the following dependency under the `<dependencies></dependencies>` tag (this tells Maven to obtain AdminFaces from the online repository):
+1. Open `pom.xml` and add the following dependencies under the `<dependencies></dependencies>` tag (this tells Maven to obtain AdminFaces and OmniFaces from the online repository. The latter is just so we can use its `CharacterEncodingFilter` in `web.xml` later):
 
     ```xml
-    <dependency>
-        <groupId>com.github.adminfaces</groupId>
-        <artifactId>admin-template</artifactId>
-        <version>1.0.2</version>
-    </dependency>
+	<dependency>
+	    <groupId>com.github.adminfaces</groupId>
+	    <artifactId>admin-template</artifactId>
+	    <version>1.1.0</version>
+	</dependency>
     ```
 
 2. Save `pom.xml` and check that the dependencies have been included in `Java Resources/Libraries/Maven Dependencies`;
@@ -136,7 +136,7 @@ Here's how we can use it:
     </ui:composition>
     ```
 
-6. Finally, under `Java Resources/src/main/resources/`, create an empty file called `admin-config.properties`. It's the [configuration file for Admin Faces](https://adminfaces.github.io/docs/1.0.0/index.html#configuration) and it used to be required for it to work (didn't check this for the latest version of AdminFaces, but it's a good idea to have this file, in case you want to change any configuration). If you can't find the `Java Resources/src` folder, right-click on the `src/main` folder and create a _New > Folder_ called `resources`. Then right-click on the newly-created folder and select _Build Path > Use as source folder_. Go ahead and do the same for `src/main/java` if you want, as we will need that as well soon.
+6. Finally, under `Java Resources/src/main/resources/`, create an empty file called `admin-config.properties`. It's the [configuration file for Admin Faces](https://adminfaces.github.io/docs/1.0.0/index.html#configuration) and it used to be required for it to work (didn't check this for the latest version of AdminFaces, but it's a good idea to have this file, in case you want to change any configuration). If you can't find the `Java Resources/src` folder, right-click on the `src/main` folder and create a _New > Folder_ called `resources`. Then right-click on the newly-created folder and select _Build Path > Use as source folder_.
 
 Deploy the Web application again and check out your home page with a responsive layout (try resizing the browser window!).
 
@@ -155,7 +155,7 @@ The steps above included many context parameters and a filter in the `web.xml` f
 
 * `javax.faces.DATETIMECONVERTER_DEFAULT_TIMEZONE_IS_SYSTEM_TIMEZONE = true`: this [changes the default time zone of JSF date/time converters](http://stackoverflow.com/a/7491706/361343) from UTC to the time zone of the machine that runs the application server. In practice, this solves a bug that adjusts all date/time values you send to such converters to UTC before setting them at their destination objects, which depending on where you are in the World might not be a good thing! For instance, in Brazil the converters subtract 3 hours and all dates end up being saved as the day before (for when you want just the date, the time part is sent as 00:00);
 
-* The `org.omnifaces.filter.CharacterEncodingFilter` filter: this is a Servlet filter that forces Unicode (UTF-8) character encoding to all requests. Implemented by [OmniFaces](http://showcase.omnifaces.org/filters/CharacterEncodingFilter), which is one of [Admin Faces's transitive dependencies](https://adminfaces.github.io/site/docs/latest/#usage_2) (therefore, already included in the project by Maven);
+* The `org.omnifaces.filter.CharacterEncodingFilter` filter: this is a Servlet filter that forces Unicode (UTF-8) character encoding to all requests. It's implemented by [OmniFaces](http://showcase.omnifaces.org/filters/CharacterEncodingFilter), which is one of [Admin Faces's transitive dependencies](https://adminfaces.github.io/site/docs/latest/#usage_2) (therefore, already included in the project by Maven);
 
 * `com.sun.faces.allowTextChildren = true`: this configuration allows children of `<h:inputText />` and `<h:outputText />` to be rendered in JSF 2.0. It's [required by PrimeFaces 2.x](http://stackoverflow.com/a/3298723/361343). Checking if this is still required is [on our TO-DO list](https://github.com/dwws-ufes/jbutler-base-project/issues/2).
 

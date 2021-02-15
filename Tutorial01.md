@@ -10,25 +10,27 @@ We are finally ready to move to Eclipse and start developing our application:
     * Artifact Id: `oldenburg`
     * Version: `1.0`
 
-Once the project is created, it presents some errors because it's not yet linked with the application server (WildFly), which is responsible for providing the Java EE API required for a Web application to function properly. To do that:
+Next, we need to make some adjustments in a few configuration files in order to use the latest versions of Java and Jakarta EE technology:
 
-1. In the _Project Explorer_, right-click the _oldenburg_ project and select _Properties_;
-2. In the _Server_ page, select the _WildFly 17 at localhost_ server;
-3. In the _Targeted Runtimes_ page, check the _WildFly 17.0 Runtime_;
-4. Click _Apply and Close_.
-
-The project should have no errors at this point. However, we need to make some adjustments in a few configuration files in order to use the latest versions of Java EE technology:
-
-1. Open `pom.xml` and replace the following inside the `<properties></properties>` tag (this sets the Java version to 11):
+1. Open `pom.xml` and replace the following inside the `<properties></properties>` tag (this sets the Java version to 13):
 
     ```xml
-    <maven.compiler.source>11</maven.compiler.source>
-    <maven.compiler.target>11</maven.compiler.target>
+    <maven.compiler.source>13</maven.compiler.source>
+    <maven.compiler.target>13</maven.compiler.target>
     ```
 
-2. Save `pom.xml`, right-click the _oldenburg_ project, select _Maven > Update Project..._, then click _OK_;
+2. Also add the following dependency under the `<dependencies></dependencies>` tag (this tells Maven that we will use Jakarta EE 8. We only need the API, since the actual libraries are provided by WildFly at runtime):
 
-3. Open `Deployed Resources/webapp/WEB-INF/web.xml` and replace its contents to the following (this updates the Web application configuration to version 4.0):
+    ```xml
+    <dependency>
+        <groupId>jakarta.platform</groupId>
+        <artifactId>jakarta.jakartaee-api</artifactId>
+        <version>8.0.0</version>
+        <scope>provided</scope>
+    </dependency>
+    ```
+
+2. Save `pom.xml`, open `Deployed Resources/webapp/WEB-INF/web.xml` and replace its contents to the following (this updates the Web application configuration to version 4.0):
 
     ```xml
     <?xml version="1.0" encoding="UTF-8"?>
@@ -40,30 +42,34 @@ The project should have no errors at this point. However, we need to make some a
     </web-app>
     ```
 
-4. Save `web.xml` and repeat _Maven > Update Project..._ from step 2. It **should** fix the errors that are showing, but it doesn't. So we have to fix it manually;
+3. Save `web.xml`, right-click the _oldenburg_ project, select _Maven > Update Project..._, then click _OK_;
 
-5. Locate the hidden `.settings` folder inside the _oldenburg_ project directory. Open the file `.settings/org.eclipse.wst.common.project.facet.core.xml` and change the `jst.web` version to `4.0`:
+4. Right-click the _oldenburg_ project, select _Properties_. Go to the _Project Facets_ page and make sure that _Java_ is set to version _13_. If not, set it and click _Apply_. Go to the _Java Build Path_ page and, under the _Libraries_ tab, make sure that the _JRE System Library_ is also version 13. If not, select it, click _Edit_ and set the _Execution environment_ to JavaSE-13 and click _Finish_; 
+
+5. Back at the _Project Facets_ page, try to change _Dynamic Web Module_ to verion _4.0_. If you can, click _Apply and Close_. If you cannot, click _Cancel_, locate the hidden `.settings` folder inside the _oldenburg_ project directory, open the file `.settings/org.eclipse.wst.common.project.facet.core.xml` and change the `jst.web` version to `4.0`:
 
     ```xml
     <installed facet="jst.web" version="4.0"/>
     ```
 
-6. Save the file and repeat _Maven > Update Project..._ from step 2;
+6. Then, save the file, right-click the _oldenburg_ project, select _Refresh..._ and check back at the _Project Facets_ page that _Dynamic Web Module_ is not at version _4.0_;
 
-7. Finally, in the _Project Explorer_, right-click the _oldenburg_ project and select _Properties_. In the _Project Facets_ page, uncheck _JavaServer Faces_, click _Apply_, check it back and select the latest version (2.3);
+7. Still at the _Project Facets_ page, check _JavaServer Faces_ and select the latest version (2.3);
 
 8. Also, select _CDI (Contexts and Dependency Injection)_ (also the latest version, 2.0), as JSF will not work properly without CDI anymore;
 
-9. Before you click _Apply_ again, click on _Further configuration available..._. Under _JSF Implementation Library_, select _Library Provided by Target Runtime_. Under _URL Mapping Patterns_, make sure `*.xhtml` is showing. Click _OK_, then _Apply and Close_;
+9. Before you click _Apply_ again, click on _Further configuration available..._. Click _Next_ to accept the default CDI configuration. Then, under _JSF Implementation Library_, select _Disable Library Configuration_. Under _URL Mapping Patterns_, make sure `*.xhtml` is showing. Click _OK_, then _Apply and Close_;
 
 10. If you want to make sure everything is properly configured, open `Deployed Resources/webapp/WEB-INF/web.xml` and check that the `Faces Servlet` is there. Also, check that Eclipse created the files `Deployed Resources/webapp/WEB-INF/beans.xml` and `Deployed Resources/webapp/WEB-INF/faces-config.xml`.
 
-You can now test your Web application. Open `Deployed Resources/webapp/index.jsp`, add `<%= new java.util.Date() %>` inside the `<body></body>` of the page, then save, deploy and test. If you don't know how to do this, here it is:
+You can now test your Web application. Open `Deployed Resources/webapp/index.jsp`, add `<p><%= new java.util.Date() %></p>` inside the `<body></body>` of the page, then save, deploy and test. If you don't know how to do this, here it is:
 
 1. Open the _Servers_ view;
-2. Right-click _WildFly 17_ and select _Add and Remove..._;
+2. Right-click _WildFly 22_ and select _Add and Remove..._;
 3. Using the _Add_ button, select and move _oldenburg_ from the left (_Available_) to the right (_Configured_);
-4. Click _Finish_, then right-click _WildFly 17_ again and select _Start_;
+4. Click _Finish_, then right-click _WildFly 12_ again and select _Start_;
 5. Open http://localhost:8080/oldenburg/ in your favorite Web browser.
+
+If the Web application works and, in the _Markers_ view, you still see some errors under _Maven Java EE Configuration Problem_, select these errors, right-click on them and select _Delete_, so they no longer bother you. If you still see little error icons at the _Project Explorer_, right-click the _oldenburg_ project and select _Refresh..._ to make them go away.
 
 [Next: apply a ready-to-use layout](Tutorial02)

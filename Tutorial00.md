@@ -1,4 +1,4 @@
-Welcome to the tutorial "a Java EE Web Profile application with [JButler](https://github.com/dwws-ufes/jbutler)". In this tutorial, we start from scratch and give step-by-step instructions on how to use many of the features present in  [JButler](https://github.com/dwws-ufes/jbutler).
+Welcome to the tutorial "Jakarta EE Web Profile application with [JButler](https://github.com/dwws-ufes/jbutler)". In this tutorial, we start from scratch and give step-by-step instructions on how to use many of the features present in  [JButler](https://github.com/dwws-ufes/jbutler).
 
 The running example for this tutorial is [Oldenburg](https://github.com/dwws-ufes/Oldenburg), a system which helps professors teaching Research Methodology courses to simulate a workshop in which the students will submit papers and perform peer review. The application is named after [Henry Oldenburg](https://en.wikipedia.org/wiki/Henry_Oldenburg) which, according to Wikipedia, is the creator of scientific peer review. If you're using this tutorial to bootstrap your own Web application, you should replace all references to _Oldenburg_ with your application's name throughout the tutorial.
 
@@ -70,12 +70,12 @@ WildFly comes with an [H2 Database](http://www.h2database.com) driver configured
 	</driver>
 	```
 
-You should now be ready to develop a Java EE project in Eclipse, deploying it in WildFly and configuring it to use MySQL database for persistence. The above steps need to be done just once for all projects which will use these tools.
+You should now be ready to develop a Jakarta EE project in Eclipse, deploying it in WildFly and configuring it to use MySQL database for persistence. The above steps need to be done just once for all projects which will use these tools.
 
 
 ## Database creation and set-up
 
-We will use JPA (Java Persistence API), one of the Java EE standards, persisting our objects in a relational database stored in the MySQL server. We will, therefore:
+We will use JPA (Java Persistence API), one of the Jakarta EE standards, persisting our objects in a relational database stored in the MySQL server. We will, therefore:
 
 1. Create a database schema named `oldenburg`;
 2. Create a database user named `dwws` with password `dwws`;
@@ -102,7 +102,7 @@ You can now close MySQL Workbench.
 
 ## Datasource configuration in WildFly
 
-While we could configure JPA to connect to the database we have just created in a configuration file in our project, creating a datasource for it in WildFly allows us to use JTA (Java Transaction API), another standard from Java EE, which provides us with automatic transaction management.
+While we could configure JPA to connect to the database we have just created in a configuration file in our project, creating a datasource for it in WildFly allows us to use JTA (Java Transaction API), another standard from Jakarta EE, which provides us with automatic transaction management.
 
 To create a JTA datasource for _Oldenburg_ in WildFly, again open the _standalone.xml_ file and look for the tag `<subsystem xmlns="urn:jboss:domain:datasources:6.0">`. Inside this tag, there is a `<datasources>` tag which holds the configuration for the `java:jboss/datasources/ExampleDS` datasource that WildFly comes with. Next to it, add a datasource for the `oldenburg` database in MySQL:
 
