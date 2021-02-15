@@ -67,7 +67,7 @@ To communicate with the database, we also need to set up JPA:
 
 2. In the _Project Facets_ page, check _JPA_;
 
-3. Click _Further configuration available_ and make sure the option _Library Provided by Target Runtime_ is selected, as well as _Discover annotated classes automatically_;
+3. Click _Further configuration available_, in _JPA implementation_ select _Disable Library Configuration_ and in _Persistent class management_ (at the bottom) make sure _Discover annotated classes automatically_ is selected;
 
 4. Click _Apply and Close_, then open _JPA Content/persistence.xml_. Open the _Source_ tab and include the following inside the `<persistence-unit></persistence-unit>` tag:
 
@@ -232,16 +232,15 @@ Finally, to the simple CRUD feature! Here are the steps (again, explanations fol
 
 	@Stateless
 	public class WorkshopJPADAO extends BaseJPADAO<Workshop> implements WorkshopDAO {
-			private static final long serialVersionUID = 1L;
-			
-			@PersistenceContext
-			private EntityManager entityManager;
-			
-			@Override
-			protected EntityManager getEntityManager() {
-					return entityManager;
-			}
-
+		private static final long serialVersionUID = 1L;
+		
+		@PersistenceContext
+		private EntityManager entityManager;
+		
+		@Override
+		protected EntityManager getEntityManager() {
+			return entityManager;
+		}
 	}
 	```
 
