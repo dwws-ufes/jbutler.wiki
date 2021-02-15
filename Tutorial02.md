@@ -4,7 +4,7 @@ Before we actually develop features in our Web application, we will apply a read
 
 Here's how we can use it:
 
-1. Open `pom.xml` and add the following dependencies under the `<dependencies></dependencies>` tag (this tells Maven to obtain AdminFaces and OmniFaces from the online repository. The latter is just so we can use its `CharacterEncodingFilter` in `web.xml` later):
+1. Open `pom.xml` and add the following dependencies under the `<dependencies></dependencies>` tag (this tells Maven to obtain AdminFaces from the online repository):
 
     ```xml
 	<dependency>

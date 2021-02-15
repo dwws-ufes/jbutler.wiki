@@ -4,11 +4,9 @@ We are getting closer to JButler, I promise! There's one more thing to do before
 
 Here are the steps (which will be explained later):
 
-1. For some reason, the new Maven project in Eclipse doesn't come with the `src/main/java` folder, which is the folder in which we will create our Java source code. If you haven't done it before, create the `java` folder under `src/main/` and you'll see that it will automatically appear under `Java Resources/` as well;
+1. Right-click `Java Resources/src/main/java` and select _New > Package_, then create package `br.ufes.informatica.oldenburg`;
 
-2. Right-click `Java Resources/src/main/java` and select _New > Package_, then create package `br.ufes.informatica.oldenburg`;
-
-3. Right-click the `br.ufes.informatica.oldenburg` package under `Java Resources/src/main/java` and select _New > Other..._. Choose _General > File_ from the list and click _Next_. Create a file called `faces.properties` with the following contents (based on [the JSF 2.3 specification](https://download.oracle.com/otn-pub/jcp/jsf-2_3-final-eval-spec/JSF_2.3.pdf), section 2.5.2.4):
+2. Right-click the `br.ufes.informatica.oldenburg` package under `Java Resources/src/main/java` and select _New > Other..._. Choose _General > File_ from the list and click _Next_. Create a file called `faces.properties` with the following contents (based on [the JSF 2.3 specification](https://download.oracle.com/otn-pub/jcp/jsf-2_3-final-eval-spec/JSF_2.3.pdf), section 2.5.2.4):
 
     ```properties
     ##
@@ -227,13 +225,13 @@ Here are the steps (which will be explained later):
 Deploy the application to see if everything works. The result is the same as before, but we are now prepared to use JButler and to translate our website to other languages more easily.
 
 
-### How does i18n works in a Java EE application?
+### How does i18n works in a Jakarta EE application?
 
 In general, i18n in Java works by performing a process called _externalizing strings_. This means that the strings with the text that is shown in the user interface is taken from the UI component and placed in an external file with `.properties` extension called _resource bundle_.
 
 The name of the resource bundles follow a standard format: `basename_ll_CC.properties`, in which `ll` is the [ISO-3166 language code](https://docs.oracle.com/cd/E13214_01/wli/docs92/xref/xqisocodes.html#wp1252447) and `CC` is the [ISO-3166 country code](https://docs.oracle.com/cd/E13214_01/wli/docs92/xref/xqisocodes.html#wp1250799), both optional. When a resource bundle is requested, one provides its basename and the desired locale, and Java will search for the most specific bundle that satisfies the locale. For instance, if the requested locale is en-US (American English), then Java will look for `basename_en_US.properties`, then (if not found), `basename_en.properties` (generic English), then finally `basename.properties` (default bundle). So what we did in the steps above was to provide the default bundle, which happens to be written in en-US.
 
-In Java EE, with JSF, resource bundles are registered in the `faces-config.xml` file using their fully qualified name (FQN) and associated with a name. For instance, `br.ufes.informatica.oldenburg.messages` (i.e., `messages.properties` under package `br.ufes.informatica.oldenburg`) was associated with the name `msgs`. The configuration file also indicates the default locale for this Web application: `<default-locale>en-US</default-locale>`.
+In Jakarta EE, with JSF, resource bundles are registered in the `faces-config.xml` file using their fully qualified name (FQN) and associated with a name. For instance, `br.ufes.informatica.oldenburg.messages` (i.e., `messages.properties` under package `br.ufes.informatica.oldenburg`) was associated with the name `msgs`. The configuration file also indicates the default locale for this Web application: `<default-locale>en-US</default-locale>`.
 
 Then, at any Web page, we can use Expression Language to refer to text that should be extracted from that resource bundle, e.g.: `<h:outputText value="#{msgs['title.home']}" />`. In this example, JSF will request the resource bundle associated with the `msgs` name for the default locale and search for the key `title.home` inside the `.properties` file, rendering in the page the contents associated with that key.
 
