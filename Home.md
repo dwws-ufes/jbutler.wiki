@@ -1,3 +1,9 @@
+## JButler has moved!
+
+The new version of JButler is now [hosted at Labes/UFES](https://gitlab.labes.inf.ufes.br/labes/jbutler) and there is a [new tutorial as well](https://gitlab.labes.inf.ufes.br/labes/jbutler/-/wikis/home). This repository contains an older version, if you're interested.
+
+***
+
 Welcome to the JButler wiki!
 
 ### Tutorial: a Java EE Web Profile application with JButler

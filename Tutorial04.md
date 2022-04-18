@@ -1,3 +1,9 @@
+## JButler has moved!
+
+The new version of JButler is now [hosted at Labes/UFES](https://gitlab.labes.inf.ufes.br/labes/jbutler) and there is a [new tutorial as well](https://gitlab.labes.inf.ufes.br/labes/jbutler/-/wikis/home). This repository contains an older version, if you're interested.
+
+***
+
 ## JButler Tutorial, Part 04: implement a simple CRUD feature
 
 In this step we develop a simple CRUD (Create, Retrieve, Update and Delete) functionality in the [Oldenburg](https://github.com/dwws-ufes/Oldenburg) project using [JButler](https://github.com/dwws-ufes/jbutler)'s CRUD mini-framework. The feature to be developed is the _Manage Workshops_ use case, which allows the administrator to create, retrieve, update and delete workshops from the system.

@@ -1,3 +1,9 @@
+## JButler has moved!
+
+The new version of JButler is now [hosted at Labes/UFES](https://gitlab.labes.inf.ufes.br/labes/jbutler) and there is a [new tutorial as well](https://gitlab.labes.inf.ufes.br/labes/jbutler/-/wikis/home). This repository contains an older version, if you're interested.
+
+***
+
 ## JButler Tutorial, Part 01: create a new Web project
 
 We are finally ready to move to Eclipse and start developing our application:

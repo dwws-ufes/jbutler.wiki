@@ -1,3 +1,9 @@
+## JButler has moved!
+
+The new version of JButler is now [hosted at Labes/UFES](https://gitlab.labes.inf.ufes.br/labes/jbutler) and there is a [new tutorial as well](https://gitlab.labes.inf.ufes.br/labes/jbutler/-/wikis/home). This repository contains an older version, if you're interested.
+
+***
+
 ## JButler Tutorial, Part 03: internationalize the application
 
 We are getting closer to JButler, I promise! There's one more thing to do before actually implementing something: prepare the Web application for i18n (short for _internationalization_, because there are 18 letters between _i_ and _n_). JButler assumes that i18n is being used, so it's better to do it from the start.

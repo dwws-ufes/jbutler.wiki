@@ -1,3 +1,9 @@
+## JButler has moved!
+
+The new version of JButler is now [hosted at Labes/UFES](https://gitlab.labes.inf.ufes.br/labes/jbutler) and there is a [new tutorial as well](https://gitlab.labes.inf.ufes.br/labes/jbutler/-/wikis/home). This repository contains an older version, if you're interested.
+
+***
+
 ## JButler Tutorial, Part 02: apply a ready-to-use layout
 
 Before we actually develop features in our Web application, we will apply a ready-to-use layout to our webpages. In this tutorial, we will use [AdminFaces](https://adminfaces.github.io/site/), an open source project that integrates the [PrimeFaces](https://www.primefaces.org/showcase/) UI Suite for JSF, the [Bootstrap](http://getbootstrap.com/) HTML/CSS/JavaScript component library and the [Admin LTE](https://adminlte.io/) responsive Web template.
